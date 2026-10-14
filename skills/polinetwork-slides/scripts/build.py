@@ -13,6 +13,7 @@ con i metadati:
     lang: it
     mode: lettura        (facoltativo: versione autoesplicativa)
     crumb: no            (facoltativo: niente nome della sezione in alto a destra)
+    live: https://live.polinetwork.org   (facoltativo: server di PoliNetwork Live proposto)
     -->
 
 Il risultato include tema, motore, font, logo, forme di sfondo, le sole icone
@@ -181,6 +182,70 @@ def extract(built: Path, out_dir: Path | None) -> int:
     return 0
 
 
+LIVE_TYPES = {
+    "live-quiz": "memory-quiz",
+    "live-estimate": "number-estimate",
+    "live-lotto": "number-lottery",
+    "live-wheel": "wheel",
+    "live-cloud": "word-cloud",
+    "live-poll": "poll",
+    "live-price": "purchase-interest",
+}
+LIVE_LABELS = {
+    "poll": "Poll",
+    "word-cloud": "Word cloud",
+    "purchase-interest": "Purchase interest",
+    "wheel": "Wheel of fortune",
+    "number-lottery": "Number lottery",
+    "memory-quiz": "Memory quiz",
+    "number-estimate": "Guess the real number",
+}
+SECTION = re.compile(r"<section\b([^>]*)>(.*?)</section>", re.S)
+
+
+def strip_tags(text: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
+def live_activities(text: str, errors: list[str]) -> list[str]:
+    """Le attività di PoliNetwork Live che il sorgente usa: slug, tipo e cosa configurare nell'admin."""
+    found: dict[str, dict] = {}
+    for attrs, body in SECTION.findall(text):
+        m = re.search(r'\bdata-live="([^"]+)"', attrs)
+        if not m or m.group(1) == "clear":
+            continue
+        slug = m.group(1)
+        info = found.setdefault(slug, {"types": set(), "notes": []})
+        t = re.search(r'\bdata-live-type="([^"]+)"', attrs)
+        if t:
+            if t.group(1) not in LIVE_LABELS:
+                errors.append(f'data-live-type="{t.group(1)}" non valido: usa {", ".join(LIVE_LABELS)}')
+            info["types"].add(t.group(1))
+        for cls, typ in LIVE_TYPES.items():
+            if re.search(rf'class="[^"]*\b{cls}\b', body):
+                info["types"].add(typ)
+        question = re.search(r'class="live-(?:join|ask)[^"]*"[^>]*>\s*<h2>(.*?)</h2>', body, re.S)
+        if question:
+            info["notes"].append(f"domanda: «{strip_tags(question.group(1))}»")
+        for kind, label in (("choices", "scelte"), ("order", "da ordinare")):
+            lst = re.search(rf'<(?:ul|ol) class="{kind}[^"]*">(.*?)</(?:ul|ol)>', body, re.S)
+            if lst and "live-quiz" in body:
+                items = [strip_tags(re.sub(r"<img[^>]*>", "", li)) for li in re.findall(r"<li[^>]*>(.*?)</li>", lst.group(1), re.S)]
+                info["notes"].append(f"{label}: " + " / ".join(items))
+    out = []
+    for slug, info in found.items():
+        types = info["types"]
+        if len(types) > 1:
+            errors.append(f'Live: lo slug "{slug}" è usato da componenti di tipo diverso ({", ".join(sorted(types))})')
+        if not types:
+            errors.append(f'Live: per lo slug "{slug}" non si capisce il tipo: aggiungi data-live-type="poll" (o word-cloud, purchase-interest…) sulla section')
+            continue
+        typ = next(iter(types))
+        notes = list(dict.fromkeys(info["notes"]))
+        out.append(f"{slug} → {LIVE_LABELS[typ]}" + (f" ({'; '.join(notes)})" if notes else ""))
+    return out
+
+
 def available_icons() -> list[str]:
     return sorted(p.stem for p in (ASSETS / "icons").glob("*.svg"))
 
@@ -223,6 +288,9 @@ def main() -> int:
         errors.append(f'crumb "{crumb}" non valido: usa "sì" (default) o "no"')
     if crumb == "no":
         html_class += ' data-crumb="off"'
+    live_url = meta.get("live", "")
+    if live_url and not re.match(r"^https?://[^\s\"<>]+$", live_url):
+        errors.append(f'live "{live_url}" non valido: scrivi l’indirizzo completo del server, es. https://live.polinetwork.org')
 
     # icone: <i data-icon="nome"></i> → <svg><use/></svg>
     known = set(available_icons())
@@ -276,15 +344,27 @@ def main() -> int:
             print("ERRORE:", e, file=sys.stderr)
         return 1
 
-    css = (ASSETS / "theme.css").read_text(encoding="utf-8")
+    live = live_activities(text, errors)
+    if errors:
+        for e in errors:
+            print("ERRORE:", e, file=sys.stderr)
+        return 1
+
+    css = (ASSETS / "theme.css").read_text(encoding="utf-8") + "\n" + (ASSETS / "live.css").read_text(encoding="utf-8")
     js = (ASSETS / "deck.js").read_text(encoding="utf-8")
+    # PoliNetwork Live: il client ufficiale (copia di live-audience/public/live-audience.js, che è un
+    # modulo: qui diventa uno script normale) e il motore dei componenti live
+    client = re.sub(r"^export ", "", (ASSETS / "live-audience.js").read_text(encoding="utf-8"), flags=re.M)
+    # ";" tra un file e l'altro: il client finisce senza punto e virgola e live.js inizia con "(" (ASI)
+    js += "\n;\n" + client + "\n;\n" + (ASSETS / "live.js").read_text(encoding="utf-8")
+    live_meta = f'<meta name="pn-live" content="{html.escape(live_url)}">\n' if live_url else ""
     doc = f"""<!doctype html>
 <html lang="{html.escape(lang)}"{html_class}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="polinetwork-slides">
-<title>{html.escape(title)}</title>
+{live_meta}<title>{html.escape(title)}</title>
 <link rel="icon" href="{b64(ASSETS / 'logo.png', 'image/png')}">
 <style>
 {font_css()}
@@ -313,6 +393,10 @@ def main() -> int:
     for w in warnings:
         print("ATTENZIONE:", w)
     print(f"OK {out}  ({n_slides} slide, {len(doc.encode()) // 1024} KB, icone: {len(used)})")
+    if live:
+        print("Live: attività da creare in Admin → Activities (slug → tipo):")
+        for line in live:
+            print("  -", line)
     return 0
 
 

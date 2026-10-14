@@ -38,6 +38,9 @@ nella slide senza rimpicciolirsi: se il contenuto è di più, dividilo in due sl
   stesso riquadro, con i bordi sinistri allineati: niente blocchi separati di peso diverso
   impilati uno sotto l'altro.
 - `data-footer="off"` sulla section toglie footer e numero.
+- Lo stile in linea serve solo per le misure (`width`, `height`) di foto e QR, più due eccezioni
+  documentate sotto: la posizione delle etichette sulle foto (`span.tag`: `--x`, `--y`, `--turn`)
+  e della parte coperta in un quiz fotografico (`span.hide`: `left`, `top`, `width`, `height` in %).
 - Link nel testo (una fonte, un documento): `<a href="https://…">PDF dello studio</a>` in un
   paragrafo, una voce o un `<small>`. Si vede sottolineato e si clicca anche nel PDF.
 - **Rimando a un'altra slide:** `id="fonti"` sulla section di arrivo e
@@ -223,7 +226,13 @@ oppure `b.num` in un riquadro. Mantieni fonte e periodo solo se li ha dati l'ute
 <div class="device-stage"><div class="tablet"><img src="img/tablet.jpg" alt="Interfaccia su tablet"></div></div>
 ```
 
-Palco dispositivi alto 510 px. Non modificare proporzioni o dimensioni con CSS locale.
+Cornici Apple: MacBook con notch e base in alluminio, iPad e iPhone con Dynamic Island, bordo
+in metallo e tasti laterali. Palco dispositivi alto 510 px. Non modificare proporzioni o dimensioni
+con CSS locale.
+**Pagina che scorre:** `<div class="laptop scroll">` con uno screenshot **alto** della pagina intera
+(tutta la pagina, larghezza 16:10 del portatile): la pagina scorre piano fino in fondo e torna su,
+come se qualcuno la leggesse (ferma in alto nel PDF). Per un sito o una pagina lunga di cui conta
+l'insieme (la pagina account, una landing), non per una schermata sola.
 Telefono: asset 9:19,2, con fascia libera in alto per la Dynamic Island; portatile: 16:10;
 tablet: 4:3 orizzontale. Il mockup usa `object-fit: cover`: prepara il ritaglio nella proporzione
 indicata per non perdere parti importanti. Le varianti `duo` e `trio` inclinano i telefoni da
@@ -502,6 +511,9 @@ guarda, oltre agli ingressi. Uno o più nomi separati da spazi:
 | `flow` | Una luce percorre la timeline dalla prima all'ultima tappa | `ol.timeline` |
 | `shine` | Un riflesso passa sulla barra di `div.growth` | Crescita |
 | `wiggle` | Lo sticker dondola | Solo versione con meme, e con parsimonia: un gatto fermo spesso è meglio |
+| `flash` | Un flash di macchina fotografica, poi le foto della `div.gallery` arrivano una alla volta | Foto di un evento appena fatto |
+| `postit` | Quattro foglietti colorati (punti di domanda e righe) volano attorno all'immagine di `.media` e ci restano | Idee, domande raccolte, un brainstorming |
+| `avatars` | Piccole persone colorate spuntano attorno al numero grande (`b.num`, `div.stats`) mentre conta | Un numero di persone (admin, iscritti, volontari) |
 
 Al massimo un effetto "grande" (`fireworks`, `confetti`, `network`, `code`, `emoji`, `likes`, `pizza`, `questions`, `train`) per
 slide, e non in tutte: più o meno una slide su cinque, quelle che contano (copertina, risultati,
@@ -931,6 +943,103 @@ numero dispari di passi la seconda fila è sfalsata di mezzo passo. Titolo ~3 pa
 parole. La strada si disegna e i passi compaiono quando la strada li raggiunge. Con le date
 meglio `ol.timeline`.
 
+### Terminale: `div.terminal`
+```html
+<div class="terminal">
+  <p class="bar">polinetwork — ~/hackathon</p>
+  <p class="cmd">hackathon ls --anno 2026</p>
+  <p class="row"><b>✓</b><span>8–10 mag</span><span>GDG AI Hack</span><span>Google, Milano</span></p>
+  <p class="sub">└─ StudyQuest: un planner AI di studio</p>
+  <p class="row wip"><b>…</b><span>22–23 ott</span><span>FastwebAI Hackathon</span><span>Milano</span></p>
+  <p class="cmd">hackathon next</p>
+  <p class="goal"><b>›</b> Portare più team agli hackathon</p>
+</div>
+```
+Un elenco raccontato come l'uscita di un terminale, per le slide dell'IT (hackathon, progetti,
+rilasci): i comandi (`p.cmd`) si scrivono da soli, le righe compaiono una alla volta, in fondo
+lampeggia il cursore. `p.row` ha fino a tre colonne (`span`: data, nome in bianco, luogo in azzurro),
+allineate da sole tra le righe; `<b>✓</b>` verde per le cose fatte, `p.row wip` con `<b>…</b>` giallo
+per quelle in corso; `p.sub` un dettaglio rientrato sotto la riga; `p.goal` la conclusione in
+verde. Max ~9 righe, ~50 caratteri per riga (non va a capo). Al posto di una timeline, non insieme.
+
+### Galleria con didascalie sotto: `.gallery.captions`
+```html
+<div class="gallery captions">
+  <figure><img src="img/lanyard.jpg" alt=""><figcaption><b>50</b> lanyard</figcaption></figure>
+  …
+</div>
+<div class="chips"><span>Striscioni</span><span>Pannelli</span><span>Photobooth</span></div>
+```
+3-4 foto dritte e tutte uguali, con la didascalia fuori dalla foto, sotto, in grande: per cose
+contate o con un nome (i materiali acquistati, i gadget, le sedi). Il numero in `<b>` diventa blu.
+`div.chips` facoltativo sotto, in fila: le voci che non hanno una foto. Didascalie di ~3 parole.
+
+### Etichette sulle foto: `span.tag`
+```html
+<div class="media">
+  <figure><img src="img/chiamata.png" alt="…" style="width: 640px; height: 400px">
+    <span class="tag" style="--x: 150px; --y: -30px; --turn: -3deg">sì, sono ore</span>
+  </figure>
+</div>
+```
+Un post-it giallo, un po' storto, appoggiato su uno screenshot o una foto per commentarla con
+ironia («ancora cinque minuti», «solo 9 ore: giornata leggera»). `--x` e `--y` dall'angolo in alto a
+sinistra dell'immagine (anche negativi, per farlo sporgere), `--turn` tra −4° e 4°, alternando.
+Compaiono uno alla volta. Max 2-3 per slide, ~5 parole ciascuno, mai sopra la parte importante.
+
+### Tabella ricca: `table.data-table.rich`
+```html
+<table class="data-table rich outcome glass">
+  <thead><tr><th scope="col">Il lavoro</th><th scope="col">La comunicazione</th><th scope="col">Il risultato</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><div><i data-icon="party-popper"></i><p><span class="label">Team Eventi</span><b>Un evento</b></p></div></th>
+      <td><b>Una campagna social</b><p>Copy, visual e reminder</p></td>
+      <td><b>Più partecipanti</b></td>
+    </tr>
+    …
+  </tbody>
+</table>
+```
+Righe da leggere da sinistra a destra (il lavoro → cosa ne fa la comunicazione → il risultato; i
+passi di un processo per due tipi di candidatura). In ogni cella un titolo (`<b>`, ~4 parole) e una
+riga sotto (`<p>`, ~6 parole) facoltativa; la prima cella può avere icona ed etichetta (in un `div`).
+`outcome` mette in evidenza l'ultima colonna (il risultato). 3-4 colonne, 2-4 righe.
+
+### Persone in primo piano: `.people.spotlight`
+```html
+<div class="people spotlight">
+  <figure class="person" data-about="Una frase su chi è e cosa fa."><img src="img/nome.jpg" alt=""><figcaption>Nome Cognome<small>Presidente</small></figcaption></figure>
+  <figure class="person" data-about="Oggi non c'è: ci saluta così." data-away><img src="img/altro.jpg" alt=""><figcaption>Altro Nome<small>Tesoriere</small></figcaption></figure>
+</div>
+```
+Per presentare il Direttivo o un team mentre ognuno parla: clic su una persona e la sua foto va in
+grande con nome, ruolo, la frase di `data-about` e «Sta parlando» con le onde attorno alla foto; in
+basso la fila delle altre per passare direttamente alla prossima. Esc, la X o un clic fuori chiude.
+`data-away` per chi non c'è: niente «Sta parlando», la frase in corsivo. Si combina con
+`data-fx="train"`. Nel PDF e in `?static` restano le foto in riga.
+
+### Slide d'attesa: `.slide.wait`
+```html
+<section class="slide wait" data-crumb="off" data-live="clear">
+  <div class="wait-brand">
+    <span class="logo"></span>
+    <p class="kicker">Mentre aspettiamo di iniziare</p>
+    <h1>Entra in <mark>PoliNetwork Live</mark></h1>
+    <p>Ti servirà durante l'assemblea: giochi, domande e premi.</p>
+  </div>
+  <div class="glass wait-how">
+    <figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure>
+    <p class="live-link">polinet.cc/live</p>
+    <ol><li>Inquadra il QR</li><li>Entra con il tuo <b>account PoliNetwork</b></li><li>Resta collegato fino alla fine</li></ol>
+  </div>
+</section>
+```
+La prima slide, proiettata mentre la sala si riempie: il logo grande, un titolo, perché serve, e
+a destra il QR con 2-3 passi. Se è la prima slide la numerazione parte da 00, così la copertina
+resta la 01. Con i giochi Live il QR porta a `polinet.cc/live` (vedi `brand.md`); per l'accesso
+all'account a `auth.polinetwork.org`. Titolo ~5 parole, frase ~15 parole.
+
 ### Fonti e note
 Un dato che viene da un'altra fonte (un sondaggio, uno studio, un report) porta un asterisco
 (nell'etichetta o nel testo: "Sondaggio 2026*") e sotto il componente una nota: `<p class="small">*
@@ -945,6 +1054,218 @@ leggere; a voce la fonte va nelle note). In fondo una slide `id="fonti"` con una
 </section>
 ```
 Solo fonti date dall'utente, con il link che ha dato o verificato (`curl -sI`).
+
+## Giochi e domande dal vivo: PoliNetwork Live
+
+Con [PoliNetwork Live](https://live.polinetwork.org) (il progetto `live-audience`) il pubblico
+risponde dal telefono, accedendo con l'account PoliNetwork, e la slide mostra le risposte in
+diretta: domande con nuvola di parole, sondaggi, «lo compreresti?», ruota della fortuna, lotteria,
+quiz e stime con chi vince. **Solo se l'utente vuole i giochi** (domanda del punto 1 di SKILL.md).
+
+**Come funziona.** Chi presenta preme **Live** nella barra in basso a destra, scrive l'indirizzo del
+server (già proposto: `https://live.polinetwork.org`, oppure quello di `live:` nel commento in
+testa al file) e la chiave API (Admin → API del server). Da quel momento ogni cambio di slide mette
+sui telefoni l'attività giusta, con il client ufficiale `LiveAudience` incluso nel file. La chiave
+resta solo in memoria: dopo un ricaricamento va scritta di nuovo.
+
+**Sulla section:**
+- `data-live="slug"`: entrando nella slide l'attività `slug` va sul palco con le risposte aperte;
+- `data-live-status="closed"` in più: sul palco ma chiusa (la slide dei risultati dopo la domanda);
+- `data-live="clear"` o nessun `data-live`: schermata d'attesa sui telefoni (con la classifica, se
+  la presentazione Live ha dei punti). Un gioco che ha già un esito resta chiuso anche tornandoci.
+- `data-live-type="poll"` (o `word-cloud`, `purchase-interest`…) solo se nella slide c'è soltanto
+  la domanda (`div.live-ask`) e il tipo non si capisce da un'altra slide con lo stesso slug.
+
+Lo slug è il nome dell'attività nell'admin di Live: una parola, minuscole e trattini
+(`idee-gadget`, `ruota-scritta-3d`). Una domanda e i suoi risultati usano lo stesso slug. `build.py`
+stampa l'elenco delle attività da creare nell'admin, con tipo, domanda e scelte: va dato
+all'utente alla consegna, così le prepara prima dell'assemblea. Al collegamento la presentazione
+controlla che ci siano tutte, del tipo giusto, e dice quali mancano.
+
+**Senza collegamento** (PDF, `?static`, `check.py`, versione autoesplicativa) ogni componente
+mostra quello che c'è nel sorgente: la domanda con il QR, oppure l'esito scritto con
+`data-answer`, `data-winner`, `data-number` e le voci con `data-n` / `data-points`. Così la stessa
+slide serve per il riepilogo dopo l'assemblea.
+
+**Regole:**
+- Ogni gioco o domanda ha il QR di `polinet.cc/live` (`img/qr-live.png` del template, già pronto) e
+  il link scritto sotto, `<p class="live-link">polinet.cc/live</p>`. In apertura una slide d'attesa
+  (`.slide.wait`) che invita a entrare in Live prima di iniziare.
+- Le domande e le risposte giuste le decide l'utente. Le risposte giuste **non** vanno nel sorgente
+  della parlata (le scrive l'utente nell'admin; nel sorgente starebbero solo in `aside.notes`):
+  `data-answer` e `data-winner` servono solo per mostrare un esito già avvenuto.
+- Un gioco su qualcosa di già mostrato (una foto, un numero, un progetto) va **dopo** la slide che lo
+  mostra: il pubblico deve poter rispondere. Distribuisci i giochi nella presentazione (uno ogni
+  6-10 slide), non tutti in fila.
+- Le slide dei giochi hanno già un'animazione loro (punti di domanda sullo sfondo, carte che
+  galleggiano, coriandoli alla vittoria): niente `data-fx` in più, niente sticker.
+- Max ~10 parole per la domanda (`h2`), una riga di istruzioni al massimo: il resto va nelle note e
+  sul telefono.
+
+### Domanda con QR: `div.live-ask`
+```html
+<section class="slide" data-live="idee-gadget">
+  <h1>Nuovi gadget</h1>
+  <div class="live-ask glass">
+    <h2>Avete idee per nuovi gadget?</h2>
+    <p>Fino a tre idee a testa</p>
+    <figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure>
+    <p class="live-link">polinet.cc/live</p>
+  </div>
+</section>
+```
+Per sondaggio, nuvola di parole e «lo compreresti?». Da sola è un riquadro largo con il QR a destra;
+**con immagini** sta in uno `div.split` accanto a `.media` (le foto di cosa si parla), a `ul.choices`
+(le opzioni del sondaggio, anche con foto) o a `div.teaser`; **con i risultati** accanto a
+`div.live-poll` o `div.live-cloud` nella stessa slide. Collegati, sotto il QR compare quante risposte
+sono arrivate.
+
+### Nuvola di parole: `div.live-cloud`
+```html
+<section class="slide" data-live="idee-gadget">
+  <h1>Le vostre idee</h1>
+  <div class="live-cloud"></div>
+</section>
+```
+Tipo **Word cloud**. Le parole arrivano dal vivo, sparse senza sovrapporsi, più grandi quelle
+ripetute da più persone (le 40 più frequenti); sotto il numero di risposte. Le risposte restano
+aperte su questa slide (aggiungi `data-live-status="closed"` per chiuderle). Esito già noto:
+`<div class="live-cloud" data-total="23"><span data-n="9">felpe</span><span data-n="4">tazze</span>…</div>`.
+
+### Sondaggio: `div.live-poll` e `ul.choices`
+```html
+<section class="slide" data-live="cena">           <!-- la domanda, con le opzioni -->
+  <h1>Dove si va a cena?</h1>
+  <div class="split">
+    <ul class="choices"><li>Pizza</li><li>Sushi</li><li>Kebab</li><li>Panini</li></ul>
+    <div class="live-ask glass">…</div>
+  </div>
+</section>
+<section class="slide" data-live="cena" data-live-status="closed">   <!-- i risultati -->
+  <h1>Si va a mangiare la pizza</h1>
+  <div class="live-poll"></div>
+</section>
+```
+Tipo **Poll**: le opzioni nell'admin sono quelle di `ul.choices`, nello stesso ordine. Le barre
+crescono mentre arrivano i voti, con la percentuale; sotto quante persone hanno votato. Opzioni
+**con le foto**: `<li><img src="img/pizza.jpg" alt=""><span>Pizza</span></li>` (3 o 4, foto 4:3).
+Senza opzioni da mostrare basta `div.live-ask` da solo. Esito già noto: `<div class="live-poll"
+data-total="39"><p data-n="18">Pizza</p>…</div>`.
+
+### Lo compreresti? `div.live-price` e `div.teaser`
+```html
+<section class="slide" data-live="merch">
+  <h1>E se facessimo il merch?</h1>
+  <div class="split">
+    <div class="teaser"><figure data-shape="hoodie"><figcaption>Felpa</figcaption></figure><figure data-shape="tshirt"><figcaption>Maglietta</figcaption></figure><figure data-shape="more"><figcaption>E chissà…</figcaption></figure></div>
+    <div class="live-ask glass"><h2>Lo comprereste? A quale prezzo?</h2>…</div>
+  </div>
+</section>
+<section class="slide" data-live="merch" data-live-status="closed">
+  <h1>Lo comprereste? A quale prezzo?</h1>
+  <div class="live-price"></div>
+</section>
+```
+Tipo **Purchase interest**: sì o no, e chi dice sì scrive il prezzo massimo. I risultati: una
+colonna rossa con i No e le fasce di prezzo dei Sì (10 € l'una), sette per pagina con le frecce.
+`div.teaser` quando i prodotti sono ancora segreti (sagome scure con il punto di domanda:
+`data-shape` = `hoodie`, `tshirt`, `cap`, `more`); con le foto dei prodotti, `.media` al suo posto.
+Esito già noto: `<div class="live-price" data-total="40"><span class="no" data-n="9">No</span><span
+data-n="14">11–20 €</span>…</div>`.
+
+### Pannello per partecipare ai giochi: `div.live-join`
+Tutti i giochi hanno a sinistra il disegno del gioco e a destra lo stesso pannello: la domanda,
+il QR e il link. Sotto, collegati, compaiono il numero di partecipanti, il pulsante per estrarre o
+rivelare e, alla fine, **chi vince** in grande con i coriandoli (il QR sparisce).
+```html
+<div class="live-join">
+  <h2>Scegli un numero da 0 a 100</h2>
+  <figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure>
+  <p class="live-link">polinet.cc/live</p>
+</div>
+```
+I nomi di chi vince sono quelli dell'account PoliNetwork: il pubblico non li scrive.
+**Premio con la foto:** `<img class="prize" src="img/premio.png" alt="">` dentro il gioco (prima di
+`.live-join`): l'oggetto scontornato, appoggiato inclinato all'angolo in basso del disegno.
+
+### Ruota della fortuna: `div.live-wheel`
+```html
+<section class="slide" data-live="ruota-scritta">
+  <h1>Vinci una scritta in 3D</h1>
+  <div class="live-wheel"><div class="live-join"><h2>Partecipa alla ruota</h2>…QR…</div></div>
+</section>
+```
+Tipo **Wheel of fortune**: chi entra nell'attività finisce sulla ruota con il suo nome. **Gira** (al
+centro della ruota) chiude le iscrizioni, legge l'elenco definitivo e sceglie a caso; si può girare
+di nuovo per un secondo premio (chi ha vinto resta nella ruota). Servono almeno due persone.
+Esito già noto: `data-winner="Nome"`.
+
+### Lotteria: `div.live-lotto`
+Stesso markup con `class="live-lotto"`. Tipo **Number lottery**: ognuno sceglie un numero da 0 a
+100; **Estrai il numero** chiude le risposte e il server estrae: la sfera di cristallo trema, poi
+mostra il numero; vince il più vicino, a pari merito il server ne sorteggia uno e la slide lo dice.
+L'esito resta salvato: tornando sulla slide, o ricaricando, si vede lo stesso. Esito già noto:
+`data-number="42" data-winner="Nome"`.
+
+### Quiz: `div.live-quiz`
+```html
+<section class="slide" data-live="quiz-carrello">
+  <h1>Che cosa abbiamo nascosto?</h1>
+  <div class="live-quiz">
+    <figure class="live-photo"><img src="img/carrello.jpg" alt="…"><span class="hide" style="left: 32%; top: 32%; width: 68%; height: 41%"></span></figure>
+    <div class="live-join"><h2>Come trasportavamo il pannello?</h2>…QR…</div>
+  </div>
+</section>
+```
+Tipo **Memory quiz**. Con punteggio «first» vince la prima risposta giusta e il quiz si chiude da
+solo; con «points» tutti quelli che indovinano prendono punti (più veloci, più punti) e **Rivela la
+risposta** chiude e mostra chi ha vinto e quanti hanno indovinato. Il primo figlio è quello che si
+vede a sinistra:
+
+| Caso | A sinistra | Alla soluzione |
+| --- | --- | --- |
+| Domanda a risposta libera, senza immagini | niente: compare un grande «?» | l'esito al centro, con la risposta |
+| Domanda su una foto | `figure.live-photo` | la risposta sotto chi vince |
+| Chi è? Foto sfocata | `figure.live-photo blur` (con `cutout` se è un PNG scontornato) | nitida; collegati, dopo 8 s si mette a fuoco piano in 28 s |
+| Cosa c'è sotto? | `figure.live-photo` con `span.hide` sulla parte da coprire | la parte coperta si scopre |
+| Ti ricordi? (la foto già vista) | `figure.live-photo after` | il «?» lascia il posto alla foto |
+| Vero o falso | `<ul class="choices big"><li>Vero</li><li>Falso</li></ul>` | la carta giusta resta accesa |
+| Scelta multipla (2-4) | `ul.choices`, anche con le foto (`<li><img …><span>Nome</span></li>`) | la scelta giusta in evidenza |
+| Rimetti in ordine (2-6) | `<ol class="order">` con le voci in disordine | le voci si mettono in fila, numerate |
+
+Nell'admin le scelte e le voci da ordinare devono essere scritte **esattamente** come nella slide
+(max 32 caratteri l'una): la slide trova quella giusta confrontando il testo. Le risposte accettate
+(anche più varianti: «Matteo Zenti», «Matteo», «Zenti») le scrive l'utente nell'admin. Esito già
+noto: `data-answer="La risposta" data-winner="Nome"` (senza `data-winner`: «Nessuno ha indovinato»).
+
+### Stima del numero vero: `div.live-estimate`
+```html
+<div class="live-estimate"><div class="live-join"><h2>Quanti lanyard abbiamo comprato?</h2>…</div></div>
+```
+Tipo **Guess the real number**: il numero vero lo scrive l'utente nell'admin (resta segreto ai
+telefoni); **Svela il numero** mostra il numero e chi si è avvicinato di più. Senza immagine a
+sinistra gira un gettone con «N° ?»; **con una foto** (`figure.live-photo` prima di `.live-join`, per
+esempio «quante persone ci sono in questa foto?») il numero compare in un bollo sulla foto. Esito
+già noto: `data-number="50" data-winner="Nome"`.
+
+### Classifica: `ol.live-board`
+```html
+<section class="slide" data-live="clear">
+  <h1>La classifica</h1>
+  <ol class="live-board"></ol>
+</section>
+```
+Il podio dei primi tre (il primo al centro) e sotto dal quarto al settimo, con i punti dei giochi
+della presentazione Live in corso (quiz, stime, lotterie danno punti; nell'admin le attività vanno
+messe nella stessa presentazione). `data-presentation="slug"` per una presentazione precisa.
+Esito già noto: `<li data-points="2840">Nome</li>`, dal primo. Una volta, alla fine dei giochi o prima
+della chiusura.
+
+### Giochi live nella versione autoesplicativa
+Niente `data-live`: si riporta l'esito. La slide di domanda e quella dei risultati diventano una
+sola (i risultati con `data-n` e `data-total`, una `p.next` che dice cosa ne ricaviamo); i giochi con
+`data-answer`/`data-number` e `data-winner`. Se l'esito non lo dà l'utente, chiedilo; altrimenti
+togli il gioco: un quiz senza risposta non dice niente a chi legge.
 
 ## Versione autoesplicativa (`mode: lettura`)
 

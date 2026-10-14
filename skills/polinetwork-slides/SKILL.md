@@ -1,6 +1,6 @@
 ---
 name: polinetwork-slides
-description: "Crea presentazioni HTML animate con il tema ufficiale PoliNetwork (glass, forme del sito, font DM Sans/Poppins/Red Hat Text), per assemblee dei soci, general meeting e riunioni dell'associazione. Usala quando qualcuno chiede slide, una presentazione, un deck o un'assemblea PoliNetwork, anche in inglese (slides, presentation, general meeting). Produce un unico file .html che funziona offline e si esporta in PDF. Offre due versioni: parlata (da proiettare mentre qualcuno presenta) e autoesplicativa (da leggere senza chi presenta o da mandare a chi non c'era, anche ricavata da una presentazione già fatta), con o senza sticker meme, più o meno densa, in italiano o in inglese."
+description: "Crea presentazioni HTML animate con il tema ufficiale PoliNetwork (glass, forme del sito, font DM Sans/Poppins/Red Hat Text), per assemblee dei soci, general meeting e riunioni dell'associazione. Usala quando qualcuno chiede slide, una presentazione, un deck o un'assemblea PoliNetwork, anche in inglese (slides, presentation, general meeting). Produce un unico file .html che funziona offline e si esporta in PDF. Offre due versioni: parlata (da proiettare mentre qualcuno presenta) e autoesplicativa (da leggere senza chi presenta o da mandare a chi non c'era, anche ricavata da una presentazione già fatta), con o senza sticker meme, più o meno densa, in italiano o in inglese, con o senza giochi e domande dal vivo per il pubblico (PoliNetwork Live: sondaggi, nuvola di parole, quiz, ruota della fortuna, lotteria, classifica)."
 metadata:
   short-description: Presentazioni HTML animate con il tema PoliNetwork
 ---
@@ -21,15 +21,15 @@ standard di `references/brand.md` (codice fiscale, sito, link al recruiting, tes
 
 | File | A cosa serve |
 |---|---|
-| `templates/parlata.slides.html` | Catalogo completo di 55 layout da proiettare, con lorem ipsum |
-| `templates/autoesplicativa.slides.html` | Gli stessi 55 layout con densità da lettura |
+| `templates/parlata.slides.html` | Catalogo completo di 89 layout da proiettare, con lorem ipsum, giochi Live compresi |
+| `templates/autoesplicativa.slides.html` | Gli stessi 89 layout con densità da lettura (i giochi con l'esito) |
 | `templates/img/` | Immagini neutre e screenshot con le proporzioni dei componenti |
 | `references/templates.md` | Inventario numerato, densità, proporzioni e scelta dei layout |
 | `assets/memes/` | Sticker meme pronti (gatti scontornati), da usare se l'utente vuole i meme |
 | `references/memes.md` | Catalogo dei meme: cosa esprime ogni gatto e su quali lati è tagliato. Leggilo se l'utente vuole i meme |
 | `references/components.md` | Catalogo dei componenti con markup e limiti. **Leggilo prima di scrivere.** |
-| `references/brand.md` | Tono, dati fissi (codice 5x1000, link), testi standard IT/EN |
-| `scripts/build.py` | Compila il sorgente in un unico HTML autonomo |
+| `references/brand.md` | Tono, dati fissi (codice 5x1000, link, PoliNetwork Live), testi standard IT/EN |
+| `scripts/build.py` | Compila il sorgente in un unico HTML autonomo; elenca le attività Live da creare |
 | `scripts/check.py` | Controlla il layout con Chrome headless, fa gli screenshot e con `--pdf` controlla il PDF |
 
 ## 1. Chiedi prima di scrivere
@@ -67,7 +67,14 @@ che l'utente ha già detto.
    (fuochi, coriandoli, cuori che escono dal telefono, una luce che corre sui bordi…, vedi
    "Animazioni sulla slide" nel catalogo). Di default sì nella parlata, no nell'autoesplicativa.
    Se dice sì, nella scaletta indica quale effetto va su quale slide.
-9. **Struttura**, con il default della versione scelta già proposto:
+9. **Giochi e domande dal vivo (PoliNetwork Live)?** Il pubblico risponde dal telefono e la slide
+   mostra le risposte in diretta: domande con nuvola di parole, sondaggi, «lo compreresti?», ruota
+   della fortuna, lotteria, quiz (risposta libera, vero/falso, scelta multipla, ordine, foto sfocata
+   o coperta, «ti ricordi?»), stima di un numero, classifica a punti. Di default no; se sì, chiedi
+   quali giochi, dove nella scaletta, le domande e le risposte giuste (vanno nell'admin di Live, non
+   nelle slide) e i premi (con la foto, se c'è). Vedi "Giochi e domande dal vivo" in `components.md`.
+   Nell'autoesplicativa i giochi diventano il loro esito: chiedi chi ha vinto e i risultati.
+10. **Struttura**, con il default della versione scelta già proposto:
    - **indice** (`ol.agenda`, cliccabile, con il sottotitolo di ogni sezione): sì nella parlata,
      no nell'autoesplicativa;
    - **divisori di sezione** (slide "Parte 1"): sì nella parlata, no nell'autoesplicativa;
@@ -104,7 +111,7 @@ Lavora nella cartella indicata dall'utente. Se non ne indica una, lavora in quel
    ```bash
    cp "$SKILL_DIR/templates/parlata.slides.html" assemblea-2026-04-28.slides.html
    mkdir -p img
-   cp "$SKILL_DIR/templates/img/"* img/
+   cp "$SKILL_DIR/templates/img/"* img/   # c'è anche qr-live.png, il QR di polinet.cc/live
    ```
 2. Aggiorna il commento in testa al file con `title:` (titolo della scheda del browser) e
    `lang: it` oppure `lang: en`. Cancella il secondo commento, quello che inizia con
@@ -152,7 +159,10 @@ Lavora nella cartella indicata dall'utente. Se non ne indica una, lavora in quel
   `figure.sheet`, un'attività con tante foto → `recap` + `gallery grid`, voci con una priorità o una
   categoria → `cards` a gruppi, punti con titolo accanto a una citazione → `ul.panel`, come si
   collegano persone, bisogni e soluzioni → `map`, passi futuri senza date → `road`, l'interfaccia di
-  cui si parla → `window` o `banner`. Già nella scaletta (punto 2) indica il
+  cui si parla → `window` o `banner`, un elenco dell'IT (hackathon, rilasci) → `terminal`, righe
+  da leggere da sinistra a destra (il lavoro → il risultato) → `table.data-table.rich`, cose contate
+  con la loro foto → `gallery captions`, uno screenshot da commentare → `span.tag`, il Direttivo
+  che parla a turno → `people spotlight`, un sito lungo → `laptop scroll`. Già nella scaletta (punto 2) indica il
   componente di ogni slide, il lato dell'immagine o dello sticker se c'è, e controlla che nessuno
   si ripeta troppo.
 - **Componi con cura.** Ogni slide deve essere bilanciata, non solo corretta:
@@ -228,6 +238,12 @@ Lavora nella cartella indicata dall'utente. Se non ne indica una, lavora in quel
   deve dire qualcosa sulla slide (i like su Instagram, i fuochi su un record, le ali sulla Red Bull),
   non decorare. Al massimo un effetto grande per slide, mai su votazioni, bilancio e 5x1000.
   Catalogo e regole in "Animazioni sulla slide" in `references/components.md`.
+- **Giochi Live (`data-live`):** solo se l'utente li vuole (domanda 9 del punto 1). Uno slug per
+  attività, scelto con l'utente (`idee-gadget`, `quiz-carrello`), uguale sulla domanda e sui suoi
+  risultati. Una slide d'attesa (`.slide.wait`) in apertura con il QR di `polinet.cc/live`. I giochi
+  sparsi nella presentazione, ognuno dopo la slide che mostra quello su cui si gioca. Le risposte
+  giuste mai nel sorgente della parlata (solo nelle note): le scrive l'utente nell'admin. Regole e
+  markup in "Giochi e domande dal vivo" in `components.md`.
 - **Note per chi parla:** quando servono, mettile in `<aside class="notes">`. Si vedono con il tasto P.
 
 ## 5. Compila e controlla (obbligatorio)
@@ -237,7 +253,9 @@ python3 "$SKILL_DIR/scripts/build.py" assemblea-2026-04-28.slides.html
 python3 "$SKILL_DIR/scripts/check.py" assemblea-2026-04-28.html --shots shots/
 ```
 
-Il primo comando crea `assemblea-2026-04-28.html` con immagini e font incorporati. Il secondo
+Il primo comando crea `assemblea-2026-04-28.html` con immagini e font incorporati e, se ci sono
+giochi Live, elenca le attività da creare nell'admin (slug, tipo, domanda, scelte): se segnala uno
+slug di tipo ambiguo o sconosciuto, correggi `data-live` / `data-live-type`. Il secondo
 segnala testo fuori dalla slide o dalle card, contenuto che copre il titolo, font troppo piccoli,
 segnaposto `.todo` rimasti e immagini mancanti. Restano solo i `.todo` dei dati reali che
 l'utente fornirà dopo.
@@ -286,7 +304,9 @@ da ricevere, non per cambiare l'aspetto del catalogo.
    bianchi e piatti al posto del vetro, rettangoli pieni sopra le parole, elementi spariti,
    tagliati o a metà animazione (numeri diversi, cose spostate) rispetto agli screenshot. Se l'utente vuole il PDF, consegna una copia di questo fuori
    da `shots/`: è identico a quello che si ottiene con il tasto S in Chrome.
-5. **Animazioni (`data-fx`):** `check.py` e i suoi screenshot le spengono, quindi non le mostrano.
+5. **Animazioni (`data-fx`) e giochi Live:** `check.py` e i suoi screenshot spengono le animazioni e
+   non si collegano a Live: i giochi si vedono nello stato iniziale (domanda e QR) o con l'esito
+   scritto nel sorgente. Per provarli dal vivo serve un server Live (vedi "Consegna").
    Per vederle apri l'HTML nel browser; alla consegna di' all'utente su quali slide ci sono e chiedi
    di guardarle in movimento.
 6. **Senza Chrome/Chromium:** se `check.py` non trova il browser, dillo all'utente e indica che il
@@ -301,6 +321,14 @@ Comunica all'utente:
   `.slides.html`, che serve per modificarla;
 - **cosa manca:** le immagini da aggiungere in `img/` (con i nomi dei file) e i dati `.todo` da
   completare. Dopo averli aggiunti, si ricompila con lo stesso comando;
+- **i giochi Live, se ci sono:** l'elenco di `build.py` delle attività da creare in
+  [live.polinetwork.org/admin](https://live.polinetwork.org/admin) (Activities, con slug e tipo
+  identici; scelte e voci da ordinare scritte come nelle slide; le risposte giuste e il numero vero
+  delle stime; tutte nella stessa presentazione se c'è la classifica). In sala: premere **Live** in
+  basso a destra, server `https://live.polinetwork.org` e la chiave di Admin → API; da lì i giochi
+  si aprono e si chiudono da soli cambiando slide, e i pulsanti sulle slide estraggono, girano la
+  ruota e rivelano le risposte. Per rifare un gioco: Reset answers nell'admin. Provalo prima
+  dell'assemblea con due telefoni;
 - **i comandi per presentare:**
   - → e ← per avanzare e tornare indietro;
   - F per lo schermo intero;
@@ -321,6 +349,8 @@ sticker solo se l'utente li vuole, numero di pagina "05 / 19", nome della sezion
 cliccabili che portano alle sezioni, contatori delle votazioni fermi.
 
 **Come si scrive:**
+- **Giochi Live:** niente `data-live` né domande da rispondere; si riporta l'esito con gli stessi
+  componenti (vedi "Giochi live nella versione autoesplicativa" in `components.md`).
 - **Titoli che dicono la conclusione** ("Il sito è online da settembre"), non solo l'argomento
   ("Sito web"). Qui possono arrivare a ~10 parole.
 - **Frasi complete** al posto delle parole chiave: chi, cosa, quando, perché, con i numeri.

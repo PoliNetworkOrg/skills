@@ -8,6 +8,11 @@ Copia soltanto le slide necessarie, sostituisci i contenuti, mantieni classi e p
 Indice e divisore sono inclusi per mostrare il layout anche in lettura; usali solo se richiesti.
 Le immagini neutre in img/ sono incorporate dalla build; sostituiscile con materiale reale. -->
 
+<!-- 00. Slide d'attesa con QR (numerata 00) -->
+<section class="slide wait" id="attesa" data-layout="attesa" data-crumb="off" data-live="clear">
+<div class="wait-brand"><span class="logo"></span><p class="kicker">Lorem ipsum dolor</p><h1>Lorem ipsum <mark>dolor sit</mark></h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div class="glass wait-how"><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p><ol><li>Lorem ipsum dolor</li><li>Sit amet con <b>consectetur</b></li><li>Sed do eiusmod tempor</li></ol></div>
+</section>
+
 <!-- 01. Copertina -->
 <section class="slide cover" id="copertina" data-layout="copertina">
 <div class="brand"><span class="logo"></span>PoliNetwork</div>
@@ -94,244 +99,442 @@ Le immagini neutre in img/ sono incorporate dalla build; sostituiscile con mater
 <table class="data-table glass"><thead><tr><th scope="col">Lorem</th><th scope="col">Ipsum</th><th scope="col">Dolor</th><th scope="col">Amet</th></tr></thead><tbody><tr><th scope="row">Lorem ipsum</th><td>Lorem ipsum</td><td>Dolor sit</td><td>24</td></tr><tr><th scope="row">Dolor sit amet</th><td>Lorem ipsum</td><td>Dolor sit</td><td>48</td></tr><tr><th scope="row">Consectetur elit</th><td>Lorem ipsum</td><td>Dolor sit</td><td>72</td></tr><tr><th scope="row">Sed eiusmod</th><td>Lorem ipsum</td><td>Dolor sit</td><td>96</td></tr></tbody></table>
 </section>
 
-<!-- 15. Timeline con quattro tappe -->
+<!-- 15. Tabella da leggere per riga -->
+<section class="slide" id="tabella-ricca" data-layout="tabella-ricca">
+<h1>Lorem ipsum dolor sit amet</h1>
+<table class="data-table rich outcome glass"><thead><tr><th scope="col">Lorem</th><th scope="col">Ipsum</th><th scope="col">Dolor</th></tr></thead><tbody><tr><th scope="row"><div><i data-icon="party-popper"></i><p><span class="label">Lorem ipsum</span><b>Lorem ipsum</b></p></div></th><td><b>Dolor sit amet</b><p>Consectetur adipiscing elit</p></td><td><b>Sed eiusmod</b></td></tr><tr><th scope="row"><div><i data-icon="code"></i><p><span class="label">Dolor sit</span><b>Lorem ipsum</b></p></div></th><td><b>Dolor sit amet</b><p>Consectetur adipiscing elit</p></td><td><b>Sed eiusmod</b></td></tr><tr><th scope="row"><div><i data-icon="megaphone"></i><p><span class="label">Amet elit</span><b>Lorem ipsum</b></p></div></th><td><b>Dolor sit amet</b><p>Consectetur adipiscing elit</p></td><td><b>Sed eiusmod</b></td></tr></tbody></table>
+</section>
+
+<!-- 16. Timeline con quattro tappe -->
 <section class="slide" id="timeline" data-layout="timeline">
 <h1>Lorem ipsum dolor sit amet</h1>
 <ol class="timeline"><li><span class="when">Ottobre</span><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet</p></li><li><span class="when">Novembre</span><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet</p></li><li><span class="when">Dicembre</span><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit amet</p></li><li><span class="when">Gennaio</span><h3>Sed eiusmod</h3><p>Lorem ipsum dolor sit amet</p></li></ol>
 </section>
 
-<!-- 16. Confronto prima / dopo, opzione A / B -->
+<!-- 17. Confronto prima / dopo, opzione A / B -->
 <section class="slide" id="confronto" data-layout="confronto">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="compare"><div class="glass"><span class="label">Prima</span><h2>Lorem ipsum</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div><div class="glass"><span class="label">Dopo</span><h2>Dolor sit amet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
 </section>
 
-<!-- 17. Griglia team con foto -->
+<!-- 18. Griglia team con foto -->
 <section class="slide" id="team-foto" data-layout="team-foto" data-section="Dolor sit" data-sub="Lorem ipsum dolor sit amet">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="people roster"><figure class="person"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Lorem ipsum<small>Dolor sit</small></figcaption></figure><figure class="person"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Dolor sit amet<small>Dolor sit</small></figcaption></figure><figure class="person"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Consectetur elit<small>Dolor sit</small></figcaption></figure><figure class="person"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Sed eiusmod<small>Dolor sit</small></figcaption></figure></div>
 </section>
 
-<!-- 18. Singola persona con bio -->
+<!-- 19. Singola persona con bio -->
 <section class="slide" id="persona-bio" data-layout="persona-bio">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="profile"><div class="photos"><figure><img src="img/foto-2x1.svg" alt="Immagine neutra di esempio"><figcaption>Lorem ipsum dolor</figcaption></figure></div><div class="glass"><span class="label">Lorem ipsum</span><h2>Dolor sit amet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><blockquote>«Lorem ipsum dolor sit amet consectetur elit»</blockquote></div></div>
 </section>
 
-<!-- 19. Immagine a tutto schermo -->
+<!-- 20. Persone: clic per il primo piano -->
+<section class="slide" id="persone-primo-piano" data-layout="persone-primo-piano">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="people spotlight"><figure class="person" data-about="Lorem ipsum dolor sit amet, consectetur adipiscing elit."><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Lorem Ipsum<small>Lorem ipsum</small></figcaption></figure><figure class="person" data-about="Lorem ipsum dolor sit amet, consectetur adipiscing elit."><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Dolor Sit<small>Lorem ipsum</small></figcaption></figure><figure class="person" data-about="Lorem ipsum dolor sit amet, consectetur adipiscing elit."><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Amet Elit<small>Lorem ipsum</small></figcaption></figure><figure class="person" data-about="Lorem ipsum dolor sit amet, consectetur adipiscing elit." data-away><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Sed Eiusmod<small>Lorem ipsum</small></figcaption></figure></div>
+</section>
+
+<!-- 21. Immagine a tutto schermo -->
 <section class="slide full-image" id="immagine-intera" data-layout="immagine-intera" data-footer="off" data-crumb="off" data-section="Amet elit" data-sub="Lorem ipsum dolor sit amet">
 <img src="img/foto-16x9.svg" alt="Immagine neutra di esempio" class="hero-image"><div class="glass solid image-caption"><h1>Lorem ipsum dolor</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
 </section>
 
-<!-- 20. Galleria di tre immagini -->
+<!-- 22. Galleria di tre immagini -->
 <section class="slide" id="galleria" data-layout="galleria">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="gallery"><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Lorem ipsum</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Dolor sit amet</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Consectetur elit</figcaption></figure></div>
 </section>
 
-<!-- 21. Galleria a mosaico, quattro immagini -->
+<!-- 23. Galleria a mosaico, quattro immagini -->
 <section class="slide" id="galleria-mosaico" data-layout="galleria-mosaico">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="gallery mosaic"><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Lorem ipsum</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Dolor sit amet</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Consectetur elit</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption>Sed eiusmod</figcaption></figure></div>
 </section>
 
-<!-- 22. Solo MacBook, sito web -->
+<!-- 24. Galleria con didascalie sotto e pillole -->
+<section class="slide" id="galleria-didascalie" data-layout="galleria-didascalie" data-fx="flash">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="gallery captions"><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption><b>120</b> lorem ipsum</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption><b>40</b> dolor sit</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption><b>8</b> amet elit</figcaption></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><figcaption><b>2</b> sed eiusmod</figcaption></figure></div><div class="chips"><span>Lorem ipsum</span><span>Dolor sit amet</span><span>Consectetur</span><span>Sed eiusmod</span></div>
+</section>
+
+<!-- 25. Foto o screenshot con etichette -->
+<section class="slide" id="foto-etichette" data-layout="foto-etichette">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="split media-left"><div class="media"><figure><img src="img/web-16x10.svg" alt="Immagine neutra di esempio" style="width: 640px; height: 400px"><span class="tag" style="--x: 40px; --y: -22px; --turn: -3deg">Lorem ipsum</span><span class="tag" style="--x: 360px; --y: 372px; --turn: 3deg">dolor sit amet</span></figure></div><div class="glass"><h2>«Lorem <mark>ipsum dolor</mark>»</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
+</section>
+
+<!-- 26. Solo MacBook, sito web -->
 <section class="slide" id="macbook" data-layout="macbook" data-section="Sed eiusmod" data-sub="Lorem ipsum dolor sit amet">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="device-stage"><div class="laptop"><div class="display"><img src="img/web-16x10.svg" alt="Immagine neutra di esempio"></div></div></div>
 </section>
 
-<!-- 23. MacBook + iPhone -->
+<!-- 27. MacBook con la pagina che scorre -->
+<section class="slide" id="macbook-scroll" data-layout="macbook-scroll">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="device-stage"><div class="laptop scroll"><div class="display"><img src="img/web-lunga.svg" alt="Immagine neutra di esempio"></div></div></div>
+</section>
+
+<!-- 28. MacBook + iPhone -->
 <section class="slide" id="macbook-iphone" data-layout="macbook-iphone">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="device-stage combo"><div class="laptop"><div class="display"><img src="img/web-16x10.svg" alt="Immagine neutra di esempio"></div></div><div class="phone"><img src="img/app-1.svg" alt="Immagine neutra di esempio"></div></div>
 </section>
 
-<!-- 24. Solo iPhone -->
+<!-- 29. Solo iPhone -->
 <section class="slide" id="iphone" data-layout="iphone">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split even"><div class="glass"><h2>Lorem ipsum</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div><div class="device-stage"><div class="phone tilt"><img src="img/app-1.svg" alt="Immagine neutra di esempio"></div></div></div>
 </section>
 
-<!-- 25. 2 iPhone affiancati -->
+<!-- 30. 2 iPhone affiancati -->
 <section class="slide" id="iphone-2" data-layout="iphone-2">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="device-stage duo"><div class="phone"><img src="img/app-1.svg" alt="Immagine neutra di esempio"></div><div class="phone"><img src="img/app-2.svg" alt="Immagine neutra di esempio"></div></div>
 </section>
 
-<!-- 26. 3 iPhone affiancati -->
+<!-- 31. 3 iPhone affiancati -->
 <section class="slide" id="iphone-3" data-layout="iphone-3">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="device-stage trio"><div class="phone"><img src="img/app-1.svg" alt="Immagine neutra di esempio"></div><div class="phone"><img src="img/app-2.svg" alt="Immagine neutra di esempio"></div><div class="phone"><img src="img/app-3.svg" alt="Immagine neutra di esempio"></div></div>
 </section>
 
-<!-- 27. Solo iPad, interfaccia orizzontale -->
+<!-- 32. Solo iPad, interfaccia orizzontale -->
 <section class="slide" id="ipad" data-layout="ipad">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="device-stage"><div class="tablet"><img src="img/tablet-4x3.svg" alt="Immagine neutra di esempio"></div></div>
 </section>
 
-<!-- 28. Tre card di contenuto -->
+<!-- 33. Tre card di contenuto -->
 <section class="slide" id="card" data-layout="card" data-section="Ut labore" data-sub="Lorem ipsum dolor sit amet">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="cards"><div><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
 </section>
 
-<!-- 29. Card per priorità / categoria -->
+<!-- 34. Card per priorità / categoria -->
 <section class="slide" id="card-gruppi" data-layout="card-gruppi">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="cards"><p class="group">Lorem ipsum</p><div><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><p class="group muted">Dolor sit</p><div><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
 </section>
 
-<!-- 30. Tabella di stato dei progetti -->
+<!-- 35. Tabella di stato dei progetti -->
 <section class="slide" id="tabella-stato" data-layout="tabella-stato">
 <h1>Lorem ipsum dolor sit amet</h1>
 <table class="status glass"><tr><td>Lorem ipsum</td><td><span class="pill ok">Completato</span></td></tr><tr><td>Dolor sit amet</td><td><span class="pill wip">In corso</span></td></tr><tr><td>Consectetur elit</td><td><span class="pill plan">Da iniziare</span></td></tr><tr><td>Sed eiusmod</td><td><span class="pill warn">Da decidere</span></td></tr></table>
 </section>
 
-<!-- 31. Quattro righe con icona -->
+<!-- 36. Quattro righe con icona -->
 <section class="slide" id="righe-icona" data-layout="righe-icona">
 <h1>Lorem ipsum dolor sit amet</h1>
 <ul class="irows"><li><i data-icon="globe"></i><p><b>Lorem ipsum</b><small>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</small></p></li><li><i data-icon="users"></i><p><b>Dolor sit amet</b><small>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</small></p></li><li><i data-icon="calendar"></i><p><b>Consectetur elit</b><small>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</small></p></li><li><i data-icon="target"></i><p><b>Sed eiusmod</b><small>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</small></p></li></ul>
 </section>
 
-<!-- 32. Sintesi / punti chiave -->
+<!-- 37. Sintesi / punti chiave -->
 <section class="slide" id="sintesi" data-layout="sintesi">
 <h1>Lorem ipsum dolor sit amet</h1>
 <ol class="points"><li><b>Lorem ipsum</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li><li><b>Dolor sit amet</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li><li><b>Consectetur elit</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li><li><b>Sed eiusmod</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li></ol>
 </section>
 
-<!-- 33. Tre colonne, sintesi e prossimo passo -->
+<!-- 38. Tre colonne, sintesi e prossimo passo -->
 <section class="slide" id="spiegazione" data-layout="spiegazione">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="cols"><div><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div><div><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div><div><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
 </section>
 
-<!-- 34. Scheda evento con foto -->
+<!-- 39. Scheda evento con foto -->
 <section class="slide" id="scheda-evento" data-layout="scheda-evento">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split even media-left"><dl class="facts glass"><dt>Quando</dt><dd>Lorem ipsum dolor sit</dd><dt>Dove</dt><dd>Lorem ipsum dolor sit</dd><dt>Chi</dt><dd>Lorem ipsum dolor sit</dd><dt>Risultato</dt><dd>Lorem ipsum dolor sit</dd></dl><div class="media"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio" style="width: 640px; height: 480px"></div></div>
 </section>
 
-<!-- 35. Panoramica dei team -->
+<!-- 40. Panoramica dei team -->
 <section class="slide" id="team-panorama" data-layout="team-panorama">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="teams"><div><span class="n">1</span><h3>Lorem ipsum</h3><ul><li>Lorem ipsum dolor</li><li>Consectetur elit</li><li>Sed do eiusmod</li></ul></div><div><span class="n">2</span><h3>Dolor sit amet</h3><ul><li>Lorem ipsum dolor</li><li>Consectetur elit</li><li>Sed do eiusmod</li></ul></div><div><span class="n">3</span><h3>Consectetur elit</h3><ul><li>Lorem ipsum dolor</li><li>Consectetur elit</li><li>Sed do eiusmod</li></ul></div><div><span class="n">4</span><h3>Sed eiusmod</h3><ul><li>Lorem ipsum dolor</li><li>Consectetur elit</li><li>Sed do eiusmod</li></ul></div></div>
 </section>
 
-<!-- 36. Dettaglio team con referenti -->
+<!-- 41. Dettaglio team con referenti -->
 <section class="slide" id="team-dettaglio" data-layout="team-dettaglio">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="team"><div class="glass"><span class="label">Lorem ipsum</span><h2>Dolor sit amet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><ul><li>Lorem ipsum dolor sit</li><li>Consectetur adipiscing elit</li></ul></div><div class="glass people"><span class="label">Lorem ipsum</span><figure class="person"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Lorem ipsum<small>Dolor sit amet</small></figcaption></figure><figure class="person"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"><figcaption>Dolor sit amet<small>Dolor sit amet</small></figcaption></figure></div></div>
 </section>
 
-<!-- 37. Documento A4 con spiegazioni -->
+<!-- 42. Documento A4 con spiegazioni -->
 <section class="slide" id="documento" data-layout="documento">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split fit media-left"><div class="cards" data-cols="1"><div><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div><figure class="sheet"><img src="img/documento-a4.svg" alt="Immagine neutra di esempio"><figcaption>Lorem ipsum dolor</figcaption></figure></div>
 </section>
 
-<!-- 38. Bilancio con entrate, uscite e saldo -->
+<!-- 43. Bilancio con entrate, uscite e saldo -->
 <section class="slide" id="bilancio" data-layout="bilancio">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="budget"><div class="glass in"><h3>Entrate</h3><dl><dt>Lorem ipsum</dt><dd>800 €</dd><dt>Dolor sit</dt><dd>400 €</dd><dt class="total">Totale</dt><dd class="total">1200 €</dd></dl></div><div class="glass out"><h3>Uscite</h3><dl><dt>Lorem ipsum</dt><dd>500 €</dd><dt>Dolor sit</dt><dd>300 €</dd><dt class="total">Totale</dt><dd class="total">800 €</dd></dl></div><p class="glass result">Avanzo di gestione <b>400 €</b></p></div>
 </section>
 
-<!-- 39. Votazione live / esito definitivo -->
+<!-- 44. Votazione live / esito definitivo -->
 <section class="slide" id="votazione" data-layout="votazione">
 <h1>Lorem ipsum dolor sit amet</h1>
 <p class="sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><div class="vote"><button class="yes"><span>Favorevoli</span><b>0</b></button><button class="no"><span>Contrari</span><b>0</b></button><button class="abs"><span>Astenuti</span><b>0</b></button></div>
 </section>
 
-<!-- 40. 5×1000, testo standard PoliNetwork -->
+<!-- 45. 5×1000, testo standard PoliNetwork -->
 <section class="slide" id="cinque-per-mille" data-layout="cinque-per-mille">
 <h1>5x1000: non ti costa nulla</h1>
 <p class="sub">Una quota IRPEF già trattenuta: non è una spesa in più, scegli tu dove va.</p><div class="fivex"><ul class="irows"><li><i data-icon="file-text"></i><p><b>Compila la dichiarazione</b><small>dei redditi, come ogni anno</small></p></li><li><i data-icon="pen-tool"></i><p><b>Firma nel riquadro</b><small>“Sostegno degli enti del Terzo Settore”</small></p></li><li><i data-icon="hand-coins"></i><p><b>Scrivi il codice fiscale</b><small>quello di PoliNetwork, qui accanto</small></p></li></ul><div class="glass tint code"><span class="label">Il nostro codice fiscale</span><b>97927490157</b><p>Passalo anche ai tuoi familiari: anche loro possono farlo, a costo zero.</p></div></div>
 </section>
 
-<!-- 41. Barre di avanzamento -->
+<!-- 46. Barre di avanzamento -->
 <section class="slide" id="avanzamento" data-layout="avanzamento">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="bars glass"><div class="bar" data-value="80">Lorem ipsum</div><div class="bar" data-value="60">Dolor sit amet</div><div class="bar" data-value="40">Consectetur elit</div><div class="bar" data-value="20">Sed eiusmod</div></div>
 </section>
 
-<!-- 42. Crescita singola con immagine -->
+<!-- 47. Crescita singola con immagine -->
 <section class="slide" id="crescita" data-layout="crescita">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split even"><div class="growth" data-from="250" data-value="370"><p><b>+48%</b>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><div class="track"><span>250<small>Lorem ipsum</small></span><span>370<small>Dolor sit</small></span></div></div><div class="media"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio" style="width: 640px; height: 480px"></div></div>
 </section>
 
-<!-- 43. Nuvola di parole -->
+<!-- 48. Nuvola di parole -->
 <section class="slide" id="nuvola" data-layout="nuvola">
 <div class="cloud"><h2>Lorem ipsum</h2><span class="big">Dolor sit</span><span class="big">Amet elit</span><span class="big">Sed eiusmod</span><span>Ut labore</span><span>Magna aliqua</span><span>Ad minim</span><span>Quis nostrud</span><span>Ex commodo</span></div>
 </section>
 
-<!-- 44. Riepilogo con mosaico di quattro foto -->
+<!-- 49. Riepilogo con mosaico di quattro foto -->
 <section class="slide" id="recap-foto" data-layout="recap-foto">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split"><div class="recap"><p class="lead"><b class="num" data-count>400+</b>Lorem ipsum</p><p><i data-icon="calendar"></i>Dolor sit amet</p><p><i data-icon="clock"></i>Consectetur elit</p><ol><li><i data-icon="target"></i>Lorem ipsum</li><li><i data-icon="target"></i>Dolor sit amet</li><li><i data-icon="target"></i>Consectetur elit</li></ol></div><div class="gallery grid"><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><figure><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure></div></div>
 </section>
 
-<!-- 45. Pannello di punti + citazione -->
+<!-- 50. Pannello di punti + citazione -->
 <section class="slide" id="pannello-citazione" data-layout="pannello-citazione">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split even"><ul class="panel"><li><i data-icon="target"></i><b>Lorem ipsum</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li><li><i data-icon="target"></i><b>Dolor sit amet</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li><li><i data-icon="target"></i><b>Consectetur elit</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li></ul><div class="quote big"><i data-icon="user"></i><p class="who"><b>Lorem Ipsum</b>Dolor sit</p><blockquote>«Lorem ipsum dolor sit amet consectetur adipiscing elit»</blockquote></div></div>
 </section>
 
-<!-- 46. Mappa di relazioni -->
+<!-- 51. Mappa di relazioni -->
 <section class="slide" id="mappa" data-layout="mappa">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="map"><div class="col"><h4>Lorem ipsum</h4><div class="node" data-id="n00" data-to="n10" data-track="1"><b>Lorem ipsum</b><small>Lorem ipsum dolor sit</small></div><div class="node" data-id="n01" data-to="n11" data-track="2"><b>Dolor sit amet</b><small>Lorem ipsum dolor sit</small></div></div><div class="col fill"><h4>Dolor sit amet</h4><div class="node" data-id="n10" data-to="n20" data-track="1"><b>Lorem ipsum</b><small>Lorem ipsum dolor sit</small></div><div class="node" data-id="n11" data-to="n21" data-track="2"><b>Dolor sit amet</b><small>Lorem ipsum dolor sit</small></div></div><div class="col"><h4>Consectetur elit</h4><div class="node" data-id="n20" data-track="1"><b>Lorem ipsum</b><small>Lorem ipsum dolor sit</small></div><div class="node" data-id="n21" data-track="2"><b>Dolor sit amet</b><small>Lorem ipsum dolor sit</small></div></div></div>
 </section>
 
-<!-- 47. Percorso senza date -->
+<!-- 52. Percorso senza date -->
 <section class="slide" id="percorso" data-layout="percorso">
 <h1>Lorem ipsum dolor sit amet</h1>
 <ol class="road"><li><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit</p></li><li><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit</p></li><li><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit</p></li><li><h3>Sed eiusmod</h3><p>Lorem ipsum dolor sit</p></li></ol>
 </section>
 
-<!-- 48. Interfaccia web ricostruita -->
+<!-- 53. Interfaccia web ricostruita -->
 <section class="slide" id="interfaccia" data-layout="interfaccia">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="split even"><div class="glass"><h2>Lorem ipsum</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div class="media"><div class="window" aria-hidden="true"><p class="bar">Lorem ipsum dolor</p><p class="body">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><div class="actions"><span class="btn primary">Lorem ipsum</span></div></div></div></div>
 </section>
 
-<!-- 49. Banner / avviso di interfaccia -->
+<!-- 54. Banner / avviso di interfaccia -->
 <section class="slide" id="banner" data-layout="banner">
 <h1>Lorem ipsum dolor sit amet</h1>
 <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><div class="banner" aria-hidden="true"><p><b>Lorem ipsum:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><span class="btn">Dolor sit</span><span class="btn primary click">Amet elit</span></div>
 </section>
 
-<!-- 50. Frase a effetto -->
+<!-- 55. Terminale che si scrive da solo -->
+<section class="slide" id="terminale" data-layout="terminale">
+<h1>Lorem ipsum dolor</h1>
+<div class="terminal"><p class="bar">polinetwork — ~/lorem</p><p class="cmd">lorem ls --ipsum 2026</p><p class="row"><b>✓</b><span>8–10 mag</span><span>Lorem Ipsum</span><span>Dolor, Milano</span></p><p class="sub">└─ Lorem ipsum dolor sit amet</p><p class="row"><b>✓</b><span>24–25 set</span><span>Dolor Sit Amet</span><span>Consectetur</span></p><p class="row wip"><b>…</b><span>22–23 ott</span><span>Sed Eiusmod</span><span>Tempor, Milano</span></p><p class="cmd">lorem next</p><p class="goal"><b>›</b> Lorem ipsum dolor sit amet</p></div>
+</section>
+
+<!-- 56. Frase a effetto -->
 <section class="slide" id="messaggio" data-layout="messaggio">
 <p class="statement">Lorem ipsum dolor sit amet, <mark>consectetur adipiscing elit</mark>. Sed do eiusmod tempor.</p>
 </section>
 
-<!-- 51. Glossario -->
+<!-- 57. Live: domanda con QR, senza immagini -->
+<section class="slide" id="live-domanda" data-layout="live-domanda" data-live="lorem-idee">
+<h1>Lorem ipsum dolor</h1>
+<div class="live-ask glass"><h2>Lorem ipsum dolor sit amet?</h2><p>Lorem ipsum: fino a tre idee</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div>
+</section>
+
+<!-- 58. Live: domanda con QR e foto -->
+<section class="slide" id="live-domanda-foto" data-layout="live-domanda-foto" data-live="lorem-idee">
+<h1>Lorem ipsum dolor</h1>
+<div class="split"><div class="media"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio" style="width: 600px; height: 450px"></div><div class="live-ask glass"><h2>Lorem ipsum dolor sit amet?</h2><p>Fino a tre idee</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 59. Live: nuvola di parole -->
+<section class="slide" id="live-nuvola" data-layout="live-nuvola" data-live="lorem-idee">
+<h1>Lorem ipsum dolor</h1>
+<div class="live-cloud" data-total="23"><span data-n="9">lorem ipsum</span><span data-n="7">dolor</span><span data-n="6">sit amet</span><span data-n="5">consectetur</span><span data-n="4">adipiscing</span><span data-n="4">elit</span><span data-n="3">sed do</span><span data-n="3">eiusmod</span><span data-n="2">tempor</span><span data-n="2">incididunt</span><span data-n="2">ut labore</span><span data-n="1">magna</span><span data-n="1">aliqua</span><span data-n="1">enim</span></div>
+</section>
+
+<!-- 60. Live: sondaggio, domanda con le opzioni -->
+<section class="slide" id="live-sondaggio" data-layout="live-sondaggio" data-live="lorem-sondaggio">
+<h1>Lorem ipsum dolor</h1>
+<div class="split"><ul class="choices"><li>Lorem ipsum</li><li>Dolor sit amet</li><li>Consectetur</li><li>Sed eiusmod</li></ul><div class="live-ask glass"><h2>Lorem ipsum dolor sit?</h2><p>Una sola risposta</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 61. Live: sondaggio con opzioni illustrate -->
+<section class="slide" id="live-sondaggio-foto" data-layout="live-sondaggio-foto" data-live="lorem-sondaggio">
+<h1>Lorem ipsum dolor</h1>
+<div class="split"><ul class="choices"><li><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span>Lorem ipsum</span></li><li><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span>Dolor sit</span></li><li><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span>Amet elit</span></li></ul><div class="live-ask glass"><h2>Lorem ipsum dolor sit?</h2><p>Una sola risposta</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 62. Live: risultati del sondaggio -->
+<section class="slide" id="live-sondaggio-risultati" data-layout="live-sondaggio-risultati" data-live="lorem-sondaggio" data-live-status="closed">
+<h1>Lorem ipsum dolor</h1>
+<div class="live-poll" data-total="39"><p data-n="18">Lorem ipsum</p><p data-n="11">Dolor sit amet</p><p data-n="7">Consectetur</p><p data-n="3">Sed eiusmod</p></div>
+</section>
+
+<!-- 63. Live: domanda e risultati insieme -->
+<section class="slide" id="live-domanda-risultati" data-layout="live-domanda-risultati" data-live="lorem-sondaggio">
+<h1>Lorem ipsum dolor</h1>
+<div class="split media-left"><div class="live-ask glass"><h2>Lorem ipsum dolor sit?</h2><p>Una sola risposta</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div><div class="live-poll" data-total="39"><p data-n="18">Lorem ipsum</p><p data-n="11">Dolor sit amet</p><p data-n="7">Consectetur</p><p data-n="3">Sed eiusmod</p></div></div>
+</section>
+
+<!-- 64. Live: lo compreresti? Prodotti misteriosi -->
+<section class="slide" id="live-prezzo" data-layout="live-prezzo" data-live="lorem-prezzo">
+<h1>Lorem ipsum dolor sit amet?</h1>
+<div class="split"><div class="teaser"><figure data-shape="hoodie"><figcaption>Lorem</figcaption></figure><figure data-shape="tshirt"><figcaption>Ipsum</figcaption></figure><figure data-shape="more"><figcaption>Dolor…</figcaption></figure></div><div class="live-ask glass"><h2>Lorem ipsum? A quale prezzo?</h2><p>Sì o no; se sì, il prezzo massimo</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 65. Live: lo compreresti? Con le foto -->
+<section class="slide" id="live-prezzo-foto" data-layout="live-prezzo-foto" data-live="lorem-prezzo">
+<h1>Lorem ipsum dolor sit amet?</h1>
+<div class="split"><div class="media"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio" style="width: 300px; height: 400px"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio" style="width: 300px; height: 400px"></div><div class="live-ask glass"><h2>Lorem ipsum? A quale prezzo?</h2><p>Sì o no; se sì, il prezzo massimo</p><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 66. Live: risultati, quanto pagheresti -->
+<section class="slide" id="live-prezzo-risultati" data-layout="live-prezzo-risultati" data-live="lorem-prezzo" data-live-status="closed">
+<h1>Lorem ipsum? A quale prezzo?</h1>
+<div class="live-price" data-total="40"><span class="no" data-n="9">No</span><span data-n="6">0–10 €</span><span data-n="14">11–20 €</span><span data-n="8">21–30 €</span><span data-n="3">31–40 €</span></div>
+</section>
+
+<!-- 67. Live: ruota della fortuna -->
+<section class="slide" id="live-ruota" data-layout="live-ruota" data-live="lorem-ruota">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="live-wheel"><div class="live-join"><h2>Lorem ipsum dolor sit</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 68. Live: ruota con il premio -->
+<section class="slide" id="live-ruota-premio" data-layout="live-ruota-premio" data-live="lorem-ruota">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="live-wheel"><img class="prize" src="img/oggetto.svg" alt=""><div class="live-join"><h2>Lorem ipsum dolor sit</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 69. Live: lotteria, scegli un numero -->
+<section class="slide" id="live-lotteria" data-layout="live-lotteria" data-live="lorem-lotteria">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="live-lotto"><div class="live-join"><h2>Lorem ipsum da 0 a 100</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 70. Live: lotteria con il premio -->
+<section class="slide" id="live-lotteria-premio" data-layout="live-lotteria-premio" data-live="lorem-lotteria">
+<h1>Lorem ipsum dolor sit amet</h1>
+<div class="live-lotto"><img class="prize" src="img/oggetto.svg" alt=""><div class="live-join"><h2>Lorem ipsum da 0 a 100</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 71. Live: quiz a risposta libera, senza immagine -->
+<section class="slide" id="live-quiz" data-layout="live-quiz" data-live="lorem-quiz">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><div class="live-join"><h2>Lorem ipsum dolor sit amet?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 72. Live: quiz su una foto -->
+<section class="slide" id="live-quiz-foto" data-layout="live-quiz-foto" data-live="lorem-quiz-foto">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><figure class="live-photo"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><div class="live-join"><h2>Lorem ipsum dolor in foto?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 73. Live: chi è? Foto che si mette a fuoco -->
+<section class="slide" id="live-quiz-sfocata" data-layout="live-quiz-sfocata" data-live="lorem-quiz-sfocata">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><figure class="live-photo blur"><img src="img/ritratto.svg" alt="Immagine neutra di esempio"></figure><div class="live-join"><h2>Lorem ipsum?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 74. Live: cosa c'è sotto? Foto con una parte coperta -->
+<section class="slide" id="live-quiz-coperta" data-layout="live-quiz-coperta" data-live="lorem-quiz-coperta">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><figure class="live-photo"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span class="hide" style="left: 50%; top: 12%; width: 40%; height: 42%"></span></figure><div class="live-join"><h2>Lorem ipsum dolor sit?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 75. Live: ti ricordi? La foto compare con la soluzione -->
+<section class="slide" id="live-quiz-dopo" data-layout="live-quiz-dopo" data-live="lorem-quiz-dopo">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><figure class="live-photo after"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><div class="live-join"><h2>Lorem ipsum dolor sit amet?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 76. Live: vero o falso -->
+<section class="slide" id="live-vero-falso" data-layout="live-vero-falso" data-live="lorem-vero-falso">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><ul class="choices big"><li>Vero</li><li>Falso</li></ul><div class="live-join"><h2>Lorem ipsum dolor sit amet?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 77. Live: quiz a scelta multipla -->
+<section class="slide" id="live-quiz-scelte" data-layout="live-quiz-scelte" data-live="lorem-quiz-scelte">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><ul class="choices"><li>Lorem ipsum</li><li>Dolor sit</li><li>Amet elit</li><li>Sed eiusmod</li></ul><div class="live-join"><h2>Lorem ipsum dolor sit?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 78. Live: quiz a scelta con le foto -->
+<section class="slide" id="live-quiz-scelte-foto" data-layout="live-quiz-scelte-foto" data-live="lorem-quiz-scelte-foto">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><ul class="choices"><li><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span>Lorem</span></li><li><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span>Ipsum</span></li><li><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"><span>Dolor</span></li></ul><div class="live-join"><h2>Lorem ipsum dolor sit?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 79. Live: rimetti in ordine -->
+<section class="slide" id="live-quiz-ordine" data-layout="live-quiz-ordine" data-live="lorem-quiz-ordine">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz"><ol class="order"><li>Dolor sit</li><li>Sed eiusmod</li><li>Lorem ipsum</li><li>Tempor</li><li>Amet elit</li></ol><div class="live-join"><h2>Dal più vecchio al più recente</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 80. Live: indovina il numero vero -->
+<section class="slide" id="live-stima" data-layout="live-stima" data-live="lorem-stima">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-estimate"><div class="live-join"><h2>Lorem ipsum dolor sit amet?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 81. Live: quanti sono? Stima su una foto -->
+<section class="slide" id="live-stima-foto" data-layout="live-stima-foto" data-live="lorem-stima-foto">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-estimate"><figure class="live-photo"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><div class="live-join"><h2>Lorem ipsum in foto?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 82. Live: esito di un gioco già fatto -->
+<section class="slide" id="live-esito" data-layout="live-esito">
+<h1>Lorem ipsum dolor sit</h1>
+<div class="live-quiz" data-answer="Lorem ipsum" data-winner="Amet Elit"><figure class="live-photo after"><img src="img/foto-4x3.svg" alt="Immagine neutra di esempio"></figure><div class="live-join"><h2>Lorem ipsum dolor sit amet?</h2><figure class="qr"><img src="img/qr-live.png" alt="QR per polinet.cc/live"></figure><p class="live-link">polinet.cc/live</p></div></div>
+</section>
+
+<!-- 83. Live: classifica con il podio -->
+<section class="slide" id="live-classifica" data-layout="live-classifica" data-live="clear">
+<h1>Lorem ipsum dolor</h1>
+<ol class="live-board"><li data-points="2840">Lorem Ipsum</li><li data-points="2410">Dolor Sit</li><li data-points="1960">Amet Elit</li><li data-points="1520">Sed Eiusmod</li><li data-points="1290">Tempor Incididunt</li><li data-points="980">Ut Labore</li><li data-points="640">Magna Aliqua</li></ol>
+</section>
+
+<!-- 84. Glossario -->
 <section class="slide" id="glossario" data-layout="glossario" data-section="Magna aliqua" data-sub="Lorem ipsum dolor sit amet">
 <h1>Lorem ipsum dolor sit amet</h1>
 <dl class="terms"><div><dt>Lorem ipsum</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div><div><dt>Dolor sit amet</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div><div><dt>Consectetur elit</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div><div><dt>Sed eiusmod</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div></dl>
 </section>
 
-<!-- 52. Fonti e rimandi -->
+<!-- 85. Fonti e rimandi -->
 <section class="slide" id="fonti" data-layout="fonti">
 <h1>Lorem ipsum dolor sit amet</h1>
 <ul class="irows"><li><i data-icon="file-text"></i><p><b>Lorem ipsum</b><small><a href="https://polinetwork.org">Lorem ipsum dolor</a>, <a data-ref="grafico"></a></small></p></li><li><i data-icon="file-text"></i><p><b>Dolor sit amet</b><small><a href="https://polinetwork.org">Lorem ipsum dolor</a>, <a data-ref="grafico"></a></small></p></li><li><i data-icon="file-text"></i><p><b>Consectetur elit</b><small><a href="https://polinetwork.org">Lorem ipsum dolor</a>, <a data-ref="grafico"></a></small></p></li></ul>
 </section>
 
-<!-- 53. Azioni / come contribuire -->
+<!-- 86. Azioni / come contribuire -->
 <section class="slide" id="azioni" data-layout="azioni">
 <h1>Lorem ipsum dolor sit amet</h1>
 <div class="cards"><div><i data-icon="user-plus"></i><h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><i data-icon="mail"></i><h3>Dolor sit amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div><div><i data-icon="share-2"></i><h3>Consectetur elit</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
 </section>
 
-<!-- 54. Chiusura / contatti -->
+<!-- 87. Chiusura / contatti -->
 <section class="slide thanks" id="contatti" data-layout="contatti">
 <h1>Lorem ipsum dolor</h1>
 <p class="sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><ul class="links"><li><a href="https://polinetwork.org"><i data-icon="globe"></i>polinetwork.org</a></li><li><a href="https://polinet.cc/recruiting"><i data-icon="user-plus"></i>polinet.cc/recruiting</a></li></ul>
 </section>
 
-<!-- 55. Apertura / chiusura solo brand -->
+<!-- 88. Apertura / chiusura solo brand -->
 <section class="slide cover brand-only" id="solo-brand" data-layout="solo-brand">
 <div class="lockup"><span class="logo"></span>PoliNetwork</div>
 </section>

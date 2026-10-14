@@ -1,0 +1,1397 @@
+/*
+  PoliNetwork Slides — giochi e domande dal vivo con PoliNetwork Live (live-audience)
+  Componenti: .live-ask, .live-join, .live-quiz, .live-estimate, .live-lotto, .live-wheel,
+  .live-cloud, .live-poll, .live-price, .live-board, ul.choices, ol.order, .teaser, img.prize.
+  Il motore è live.js. Senza collegamento (PDF, ?static, lettura) ogni componente mostra lo stato
+  scritto nel sorgente: domanda e QR, oppure l'esito (data-answer, data-winner, data-number, data-n).
+*/
+
+/* ================= Domanda con QR: div.live-ask ================= */
+.live-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  text-align: center;
+}
+.live-ask > h2 {
+  font: 600 34px/1.2 var(--font-headline);
+  color: var(--title);
+  text-wrap: balance;
+}
+.live-ask > p:not(.live-link, .live-count) {
+  font: 400 23px/1.4 var(--font-body);
+  color: var(--text-2);
+}
+.live-ask > .qr {
+  width: 200px;
+}
+/* da sola nella slide: testo a sinistra, QR a destra */
+.body > .live-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: dense;
+  align-items: center;
+  column-gap: 56px;
+  row-gap: 16px;
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  padding: 48px 56px;
+  text-align: left;
+}
+.body > .live-ask > .qr {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  width: 260px;
+}
+.body > .live-ask > h2 {
+  font-size: 48px;
+  line-height: 1.12;
+}
+.body > .live-ask > p:not(.live-link, .live-count) {
+  font-size: 27px;
+}
+/* accanto a foto o scelte, in uno split: colonna stretta, tutto centrato */
+.split:has(> .live-ask) {
+  grid-template-columns: minmax(0, 1fr) 460px;
+}
+.split.media-left:has(> .live-ask) {
+  grid-template-columns: 460px minmax(0, 1fr);
+}
+/* domanda e risultati insieme: la domanda stretta, i risultati larghi (media-left la mette a destra) */
+.split:has(> .live-ask:first-child):has(> :is(.live-poll, .live-cloud, .live-price)) {
+  grid-template-columns: 420px minmax(0, 1fr);
+}
+.split.media-left:has(> .live-ask:first-child):has(> :is(.live-poll, .live-cloud, .live-price)) {
+  grid-template-columns: minmax(0, 1fr) 420px;
+}
+.split > .live-poll > .bars > .bar {
+  grid-template-columns: 240px 1fr;
+}
+
+/* ================= Pannello per partecipare: div.live-join =================
+   Domanda, QR, link; live.js aggiunge sotto il numero di partecipanti, il pulsante (estrai, rivela,
+   svela) e l'esito con il nome di chi vince. */
+:is(.live-quiz, .live-estimate, .live-lotto, .live-wheel) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+}
+.live-join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  text-align: center;
+}
+.live-join > h2 {
+  max-width: 650px;
+  font: 600 34px/1.22 var(--font-headline);
+  color: var(--title);
+  text-wrap: balance;
+}
+.live-join > p:not(.live-link, .live-count) {
+  font: 400 23px/1.4 var(--font-body);
+  color: var(--text-2);
+}
+.live-join > .qr {
+  width: 250px;
+}
+.live-count {
+  font: 400 21px/1.3 var(--font-body);
+  color: var(--text-3);
+}
+:is(.live-count, .live-outcome):empty {
+  display: none;
+}
+.live-action {
+  padding: 14px 26px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--pn-blue);
+  box-shadow: 0 14px 28px -16px rgb(17 86 174 / 0.8);
+  font: 500 21px/1 var(--font-body);
+  color: #fff;
+  cursor: pointer;
+}
+.live-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.live-action[hidden] {
+  display: none;
+}
+/* esito: chi vince, in grande e in gradiente; sotto la risposta o il numero */
+.live-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+.live-outcome > .label {
+  font: 600 20px/1 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.live-outcome > strong {
+  display: block;
+  max-width: 100%;
+  font: 700 76px/1.08 var(--font-headline);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(115deg, #0759c7 15%, #168ecb 55%, #6654d8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px rgb(27 97 190 / 0.16));
+}
+.live-outcome > strong.long {
+  font-size: 48px;
+}
+.live-outcome > p {
+  font: 500 24px/1.4 var(--font-body);
+  color: var(--text-2);
+}
+.live-outcome > p > b {
+  color: var(--pn-blue);
+  font-weight: 700;
+}
+.live-outcome > p.none {
+  font: 600 30px/1.3 var(--font-headline);
+  color: var(--title);
+}
+.slide.active .live-outcome.new {
+  animation: winnerIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes winnerIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+/* a gioco chiuso il QR e il link non servono più */
+.live-solved .live-join > :is(.qr, .live-link, .live-count, .live-action, p:not(.live-link, .live-count)) {
+  display: none;
+}
+
+/* ================= Quiz: div.live-quiz ================= */
+/* nessuna immagine: un grande punto di domanda di vetro che galleggia */
+.live-mystery {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font: 600 160px/1 var(--font-headline);
+  color: var(--pn-blue);
+}
+/* foto: dritta, con il bordo bianco; .cutout per un PNG scontornato senza riquadro */
+.live-photo {
+  position: relative;
+  justify-self: center;
+  width: 480px;
+  height: 460px;
+  margin: 0;
+  overflow: hidden;
+  border: 4px solid rgb(255 255 255 / 0.9);
+  border-radius: var(--r-rect);
+  background: var(--glass-bg);
+  box-shadow: 0 30px 60px -34px rgb(17 86 174 / 0.55);
+}
+.live-photo > :is(img, .ph) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.live-photo.cutout {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.live-photo.cutout > img {
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgb(15 23 42 / 0.22));
+}
+/* .blur: sfocata; collegati, dopo 8 s torna nitida piano (28 s); risolto, subito nitida */
+.live-photo.blur > img {
+  filter: blur(24px);
+}
+.live-photo.cutout.blur > img {
+  filter: blur(24px) drop-shadow(0 30px 40px rgb(15 23 42 / 0.22));
+}
+.slide.active .live-revealing .live-photo.blur > img {
+  animation: photoFocus 28s linear 8s forwards;
+}
+.live-solved .live-photo.blur > img {
+  filter: none;
+  animation: none;
+}
+.live-solved .live-photo.cutout.blur > img {
+  filter: drop-shadow(0 30px 40px rgb(15 23 42 / 0.22));
+}
+@keyframes photoFocus {
+  to {
+    filter: blur(0);
+  }
+}
+/* punto di domanda di vetro sulla foto, finché non si risolve */
+.live-photo > .q {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font: 600 54px/1 var(--font-headline);
+  color: var(--pn-blue);
+}
+/* parte coperta: un riquadro sfocato con il punto di domanda (posizione in % nello style) */
+.live-photo > .hide {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  background: rgb(255 255 255 / 0.12);
+  font: 600 88px/1 var(--font-headline);
+  color: #fff;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.35);
+}
+.live-solved .live-photo > :is(.q, .hide) {
+  display: none;
+}
+/* .after: la foto si vede solo a quiz risolto; prima il punto di domanda */
+.live-photo.after {
+  display: none;
+}
+.live-solved .live-photo.after {
+  display: block;
+}
+.live-solved .live-mystery {
+  display: none;
+}
+.live-quiz.live-text.live-solved {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ================= Scelte e ordine: ul.choices, ol.order ================= */
+.choices,
+.order {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+.choices > li,
+.order > li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 130px;
+  padding: 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.78), rgb(233 246 255 / 0.4));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgb(255 255 255 / 0.85);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 600 28px/1.25 var(--font-headline);
+  color: var(--pn-blue);
+}
+.choices > li::before,
+.order > li::before {
+  display: none;
+}
+/* tre scelte: una sotto l'altra */
+.choices:has(> li:nth-child(3):last-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.choices:has(> li:nth-child(3):last-child) > li {
+  min-height: 96px;
+}
+/* scelte con un'immagine: la foto sopra, il nome sotto */
+.choices > li:has(> img, > .ph) {
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 12px 12px 16px;
+  font-size: 24px;
+}
+.choices > li > :is(img, .ph) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 210px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.choices:has(> li > img, > li > .ph) {
+  grid-auto-rows: 260px;
+}
+.choices:has(> li > img, > li > .ph):has(> li:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 300px;
+}
+.choices:has(> li > img, > li > .ph):has(> li:nth-child(3):last-child) > li > :is(img, .ph) {
+  max-height: none;
+}
+/* due scelte cortissime (Vero/Falso, Sì/No): due grandi carte con la lettera */
+.choices.big {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.choices.big > li {
+  width: 230px;
+  height: 250px;
+  border-radius: 44px;
+  font: 600 52px/1 var(--font-headline);
+  overflow-wrap: normal;
+}
+.choices.big > li:last-child {
+  color: var(--red);
+  rotate: 8deg;
+}
+/* ordine: si vede il numero solo quando la soluzione rimette le voci in fila */
+.order {
+  gap: 12px;
+  counter-reset: pos;
+}
+.order > li {
+  min-height: 84px;
+  padding: 14px 20px;
+  font-size: 26px;
+  overflow-wrap: normal;
+}
+.live-solved .order > li {
+  counter-increment: pos;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  text-align: left;
+}
+.live-solved .order > li::before {
+  content: counter(pos);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pn-blue);
+  font: 600 22px/1 var(--font-headline);
+  color: #fff;
+}
+/* la soluzione: la scelta giusta in evidenza, le altre spente */
+.live-solved .choices > li:not(.right) {
+  opacity: 0.4;
+}
+.choices > li.right,
+.live-solved .order > li {
+  border-color: var(--pn-blue);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(184 224 255 / 0.7));
+  box-shadow: var(--glass-shadow), inset 0 0 0 1px rgb(23 108 199 / 0.35);
+}
+
+/* ================= Stima: div.live-estimate ================= */
+/* il gettone con "N°" e il numero, che gira piano in 3D (senza foto) */
+.live-coin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 420px;
+  height: 400px;
+  perspective: 900px;
+}
+.live-coin::after {
+  content: "";
+  position: absolute;
+  bottom: 40px;
+  width: 310px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(29 34 77 / 0.25);
+  filter: blur(18px);
+}
+.live-coin > .spin {
+  position: relative;
+  z-index: 1;
+  width: 330px;
+  height: 330px;
+  transform-style: preserve-3d;
+  transform: rotateX(48deg) rotateY(-20deg) rotateZ(-15deg);
+}
+.live-coin .rim {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.live-coin .rim > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #7177a3;
+  background: linear-gradient(135deg, #535984, #262943 65%, #171a32);
+  transform: translateZ(var(--z));
+}
+.live-coin .face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  border-radius: 50%;
+  border: 1px solid #8d92b6;
+  background:
+    radial-gradient(ellipse at 28% 20%, rgb(109 116 171 / 0.38), transparent 52%),
+    linear-gradient(135deg, #343861, #292d54 75%, #232748);
+  box-shadow: inset 0 0 18px rgb(177 185 228 / 0.22);
+  backface-visibility: hidden;
+  transform: translateZ(14px);
+}
+.live-coin .face.back {
+  transform: rotateY(180deg) translateZ(14px);
+}
+.live-coin .face::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgb(217 222 247 / 0.55);
+  border-radius: 50%;
+}
+.live-coin .face > span {
+  justify-self: center;
+  font: 600 34px/1 var(--font-headline);
+  color: #dce0ed;
+  text-shadow: 0 1px 1px #171b39;
+}
+.live-coin .face > b {
+  font: 600 var(--size, 160px)/1 var(--font-headline);
+  text-align: center;
+  color: #e0e3ec;
+  text-shadow:
+    0 2px 1px #171b39,
+    0 -1px 1px rgb(255 255 255 / 0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .live-estimate:not(.live-solved) .live-coin > .spin {
+    animation: coinTurn 14s linear infinite;
+  }
+}
+@keyframes coinTurn {
+  from {
+    transform: rotateX(48deg) rotateY(-20deg) rotateZ(-15deg);
+  }
+  to {
+    transform: rotateX(48deg) rotateY(340deg) rotateZ(-15deg);
+  }
+}
+/* con una foto: il numero in un bollo sopra la foto, quando si svela */
+.live-photo > .live-number {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  min-width: 150px;
+  height: 150px;
+  padding: 0 24px;
+  border: 4px solid #fff;
+  border-radius: 75px;
+  background: var(--pn-blue);
+  box-shadow: 0 20px 40px -18px rgb(17 56 120 / 0.7);
+  font: 600 72px/1 var(--font-headline);
+  color: #fff;
+}
+.live-estimate:not(.live-solved) .live-photo > .live-number {
+  display: none;
+}
+
+/* ================= Lotteria: div.live-lotto =================
+   La sfera di cristallo con il fumo: trema mentre il server estrae, poi mostra il numero. */
+.live-sphere {
+  position: relative;
+  justify-self: center;
+  width: 520px;
+  height: 490px;
+  isolation: isolate;
+}
+.live-sphere > .aura {
+  position: absolute;
+  inset: 10px -20px 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(144 202 255 / 0.7), transparent 67%);
+  filter: blur(18px);
+}
+.live-sphere > .drum {
+  position: absolute;
+  left: 50px;
+  top: 10px;
+  width: 420px;
+  height: 420px;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 0.85);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 23%, rgb(255 255 255 / 0.9), transparent 25%),
+    radial-gradient(circle at 50% 72%, #a3e3f6, #537cce 60%, #193e87 95%);
+  box-shadow:
+    inset 0 0 36px rgb(255 255 255 / 0.75),
+    inset -22px -30px 45px rgb(18 39 101 / 0.45),
+    0 24px 42px rgb(26 77 152 / 0.25),
+    0 0 0 8px rgb(255 255 255 / 0.12);
+}
+.live-sphere > .drum::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border-top: 3px solid rgb(255 255 255 / 0.8);
+  border-left: 1px solid rgb(255 255 255 / 0.4);
+  background: radial-gradient(ellipse at 29% 17%, rgb(255 255 255 / 0.85), transparent 19%);
+  pointer-events: none;
+}
+.live-sphere .smoke {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  transition: opacity 1s;
+}
+.live-sphere .smoke > i {
+  position: absolute;
+  left: 60px;
+  top: 150px;
+  width: 220px;
+  height: 180px;
+  border-radius: 44% 56% 60% 40%;
+  background: radial-gradient(ellipse, rgb(240 250 255 / 0.9), rgb(174 203 255 / 0.45) 45%, transparent 70%);
+  filter: blur(22px);
+}
+.live-sphere .smoke > i:nth-child(2) {
+  left: 120px;
+  top: 70px;
+  background: radial-gradient(ellipse, rgb(211 207 255 / 0.9), transparent 70%);
+}
+.live-sphere .smoke > i:nth-child(3) {
+  left: 70px;
+  top: 30px;
+}
+.live-sphere .stars {
+  position: absolute;
+  inset: 74px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  color: rgb(255 255 255 / 0.8);
+}
+.live-sphere .stars > span {
+  align-self: flex-start;
+  font-size: 34px;
+}
+.live-sphere .number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 106px/1 var(--font-headline);
+  color: rgb(255 255 255 / 0.6);
+  text-shadow: 0 0 24px rgb(255 255 255 / 0.65);
+  transition:
+    opacity 0.8s,
+    transform 0.8s,
+    color 0.8s;
+}
+.live-sphere > .base {
+  position: absolute;
+  left: 135px;
+  top: 415px;
+  z-index: -1;
+  width: 250px;
+  height: 46px;
+  border-top: 3px solid #c4dcff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #638ac6, #173f81 60%, #102d60);
+  box-shadow: 0 17px 24px rgb(24 63 128 / 0.25);
+}
+.live-sphere.drawing .number {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.live-sphere.revealed .smoke {
+  opacity: 0.4;
+}
+.live-sphere.revealed .number {
+  color: #fff;
+  text-shadow:
+    0 2px 16px #244986,
+    0 0 45px #c0edff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .live-sphere .smoke > i {
+    animation: smoke 9s ease-in-out infinite alternate;
+  }
+  .slide.active .live-sphere .smoke > i:nth-child(2) {
+    animation-delay: -5s;
+    animation-duration: 12s;
+  }
+  .slide.active .live-sphere .smoke > i:nth-child(3) {
+    animation-delay: -3s;
+    animation-duration: 7s;
+  }
+  .slide.active .live-sphere > .drum {
+    animation: sphereFloat 5s ease-in-out infinite;
+  }
+  .slide.active .live-sphere > .base {
+    animation: sphereShadow 5s ease-in-out infinite;
+  }
+  .slide.active .live-sphere .stars > span {
+    animation: sparkle 3s ease-in-out infinite;
+  }
+  .slide.active .live-sphere.drawing > .drum {
+    animation: sphereShake 2.4s ease-in-out;
+  }
+  .slide.active .live-sphere.drawing .smoke > i {
+    animation-duration: 0.65s;
+  }
+}
+@keyframes smoke {
+  from {
+    transform: translate(-30px, 15px) rotate(-30deg) scale(0.9);
+  }
+  to {
+    transform: translate(35px, -30px) rotate(65deg) scale(1.1);
+  }
+}
+@keyframes sphereShake {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  45%,
+  75% {
+    transform: translate(-18px, -8px) rotate(-8deg);
+  }
+  30%,
+  60%,
+  90% {
+    transform: translate(18px, -4px) rotate(8deg);
+  }
+}
+@keyframes sphereFloat {
+  50% {
+    transform: translateY(-18px);
+  }
+}
+@keyframes sphereShadow {
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.7;
+  }
+}
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ================= Ruota della fortuna: div.live-wheel ================= */
+.live-wheel-stage {
+  position: relative;
+  justify-self: center;
+  width: 520px;
+  height: 520px;
+}
+.live-wheel-stage > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 30px 60px -30px rgb(17 56 120 / 0.6);
+}
+.live-wheel-stage > .pointer {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  margin-left: -22px;
+  border: 22px solid transparent;
+  border-bottom: 0;
+  border-top: 40px solid var(--pn-blue);
+  filter: drop-shadow(0 6px 8px rgb(17 56 120 / 0.4));
+}
+.live-wheel-stage > .live-action {
+  position: absolute;
+  inset: 0;
+  width: 128px;
+  height: 128px;
+  margin: auto;
+  padding: 0;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  font: 600 26px/1 var(--font-headline);
+}
+.live-wheel-stage > .live-action[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .live-wheel:not(.live-solved) .pointer {
+    animation: pointerBounce 3s ease-in-out infinite;
+  }
+  .slide.active .live-wheel:not(.live-solved) .live-action:not(:disabled) {
+    animation: buttonGlow 3s ease-in-out infinite;
+  }
+}
+@keyframes pointerBounce {
+  0%,
+  85%,
+  100% {
+    translate: 0 0;
+  }
+  90% {
+    translate: 0 -8px;
+  }
+  95% {
+    translate: 0 -3px;
+  }
+}
+@keyframes buttonGlow {
+  50% {
+    box-shadow: 0 0 0 10px rgb(35 129 216 / 0.25);
+  }
+}
+
+/* ================= Premio: img.prize ================= */
+/* l'oggetto in palio, scontornato, appoggiato all'angolo in basso del disegno del gioco */
+:is(.live-quiz, .live-estimate, .live-lotto, .live-wheel) > img.prize,
+:is(.live-quiz, .live-estimate, .live-lotto, .live-wheel) > .ph.prize {
+  position: absolute;
+  left: -24px;
+  bottom: -32px;
+  z-index: 3;
+  width: auto;
+  height: 210px;
+  max-width: 260px;
+  object-fit: contain;
+  rotate: -8deg;
+  filter: drop-shadow(0 24px 30px rgb(15 23 42 / 0.25));
+}
+
+/* ================= Atmosfera dei giochi: punti di domanda sullo sfondo ================= */
+.live-ambience {
+  position: absolute;
+  inset: 160px 75px 90px;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.live-ambience > i {
+  position: absolute;
+  font: normal 600 64px/1 var(--font-headline);
+  color: var(--pn-blue);
+  opacity: 0.12;
+}
+.live-ambience > i:nth-child(1) { left: 2%; top: 6%; }
+.live-ambience > i:nth-child(2) { left: 92%; top: 10%; font-size: 46px; }
+.live-ambience > i:nth-child(3) { left: 45%; top: 0; font-size: 38px; }
+.live-ambience > i:nth-child(4) { left: 89%; top: 82%; }
+.live-ambience > i:nth-child(5) { left: 4%; top: 82%; font-size: 42px; }
+.live-ambience > i:nth-child(6) { left: 44%; top: 86%; font-size: 48px; }
+.slide:has(.live-solved) > .live-ambience {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .live-ambience > i {
+    animation: questionDrift 8s ease-in-out infinite;
+  }
+  .slide.active .live-ambience > i:nth-child(2) { animation-delay: -2s; }
+  .slide.active .live-ambience > i:nth-child(3) { animation-delay: -4s; }
+  .slide.active .live-ambience > i:nth-child(4) { animation-delay: -1s; }
+  .slide.active .live-ambience > i:nth-child(5) { animation-delay: -5s; }
+  .slide.active .live-ambience > i:nth-child(6) { animation-delay: -3s; }
+  .slide.active :is(.live-quiz, .live-estimate):not(.live-solved) :is(.choices > li, .live-mystery, .live-photo:not(.cutout)) {
+    animation: cardFloat 5s ease-in-out infinite;
+  }
+  .slide.active :is(.live-quiz, .live-estimate):not(.live-solved) .choices > li:nth-child(2) { animation-delay: -1.2s; }
+  .slide.active :is(.live-quiz, .live-estimate):not(.live-solved) .choices > li:nth-child(3) { animation-delay: -2.4s; }
+  .slide.active :is(.live-quiz, .live-estimate):not(.live-solved) .choices > li:nth-child(4) { animation-delay: -3.6s; }
+  .slide.active .live-quiz:not(.live-solved) .order > li {
+    animation: orderFloat 6s ease-in-out infinite;
+  }
+  .slide.active .live-quiz:not(.live-solved) .order > li:nth-child(even) { animation-delay: -3s; }
+  .slide.active .live-quiz:not(.live-solved) :is(.live-photo > .q, .live-photo > .hide) {
+    animation: questionWobble 3.5s ease-in-out infinite;
+  }
+}
+@keyframes questionDrift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+@keyframes cardFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes orderFloat {
+  50% {
+    translate: 6px -6px;
+  }
+}
+@keyframes questionWobble {
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+  50% {
+    rotate: 6deg;
+  }
+}
+
+/* ================= Nuvola di parole dal vivo: div.live-cloud ================= */
+.live-cloud {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 360px;
+}
+.live-cloud > span {
+  position: absolute;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 700 var(--size, 32px)/1.15 var(--font-headline);
+  color: var(--pn-blue);
+  transition:
+    left 0.5s var(--ease),
+    top 0.5s var(--ease),
+    font-size 0.5s var(--ease);
+}
+.live-cloud > span:nth-child(3n + 1) { color: var(--blue-2); }
+.live-cloud > span:nth-child(5n + 2) { color: var(--blue-ink); }
+.live-cloud > p.empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 30px/1.3 var(--font-body);
+  color: var(--text-3);
+}
+.live-total {
+  text-align: center;
+  font: 400 23px/1.3 var(--font-body);
+  color: var(--text-3);
+}
+
+/* ================= Sondaggio dal vivo: div.live-poll =================
+   Le barre di .bars data-scale="max", che crescono mentre arrivano i voti. */
+.live-poll {
+  width: 100%;
+}
+.live-poll > .bars > .bar > i::before {
+  transition: width 0.5s var(--ease);
+}
+.live-poll > .bars > p.empty {
+  text-align: center;
+  font: 400 28px/1.3 var(--font-body);
+  color: var(--text-3);
+}
+.live-poll > .live-total {
+  margin-top: 20px;
+}
+
+/* ================= Disposti a comprare: div.live-price =================
+   Una colonna rossa con tutti i No, poi le fasce di prezzo dei Sì (10 € ciascuna), sette per pagina. */
+.live-price {
+  width: 100%;
+}
+.live-price > .cols {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px;
+  min-height: 380px;
+}
+.live-price > .cols > p.empty {
+  align-self: center;
+  width: 100%;
+  text-align: center;
+  font: 400 30px/1.3 var(--font-body);
+  color: var(--text-3);
+}
+.live-price .col {
+  flex: 1;
+  min-width: 0;
+  max-width: 200px;
+  text-align: center;
+}
+.live-price .col > b {
+  display: block;
+  margin-bottom: 12px;
+  font: 600 30px/1.2 var(--font-headline);
+  color: var(--pn-blue);
+}
+.live-price .col > i {
+  display: flex;
+  align-items: flex-end;
+  height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass-bg);
+}
+.live-price .col > i::before {
+  content: "";
+  width: 100%;
+  height: calc(var(--h, 0) * 1%);
+  background: linear-gradient(180deg, var(--blue), var(--pn-blue));
+  transition: height 0.4s;
+}
+.live-price .col.no > b {
+  color: var(--red);
+}
+.live-price .col.no > i::before {
+  background: var(--red);
+}
+.live-price .col > span {
+  display: block;
+  margin-top: 14px;
+  font: 500 24px/1.25 var(--font-body);
+  overflow-wrap: anywhere;
+  color: var(--title);
+}
+.live-price > .pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  font: 500 22px/1 var(--font-body);
+}
+.live-price > .pages[hidden] {
+  display: none;
+}
+.live-price > .pages > button {
+  padding: 8px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-btn);
+  background: var(--glass-bg);
+  font: inherit;
+  color: var(--pn-blue);
+  cursor: pointer;
+}
+.live-price > .pages > button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.live-price > .live-total {
+  margin-top: 20px;
+}
+
+/* ================= Classifica: ol.live-board =================
+   Il podio dei primi tre (il primo al centro, più alto) e sotto, in fila, dal quarto all'ottavo. */
+.live-board {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 300px));
+  grid-auto-rows: auto;
+  justify-content: center;
+  align-items: end;
+  column-gap: 32px;
+  row-gap: 16px;
+  width: 100%;
+}
+.live-board > li::before {
+  display: none;
+}
+.live-board > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 24px 20px;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 24px 24px 0 0;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+}
+.live-board > li > .pos {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pn-blue);
+  font: 600 32px/1 var(--font-headline);
+  color: #fff;
+}
+.live-board > li > .name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 600 30px/1.25 var(--font-headline);
+  color: var(--title);
+}
+.live-board > li > .points {
+  font: 500 24px/1.2 var(--font-body);
+  color: var(--text-2);
+}
+/* podio: 2° a sinistra, 1° al centro più alto, 3° a destra */
+.live-board > li:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+  height: 250px;
+}
+.live-board > li:nth-child(2) {
+  grid-column: 1;
+  grid-row: 1;
+  height: 210px;
+}
+.live-board > li:nth-child(3) {
+  grid-column: 3;
+  grid-row: 1;
+  height: 180px;
+}
+.live-board > li:nth-child(1) > .pos {
+  width: 84px;
+  height: 84px;
+  background: linear-gradient(135deg, #f5c84b, #e09a1a);
+  font-size: 42px;
+}
+.live-board > li:nth-child(2) > .pos {
+  background: linear-gradient(135deg, #c9d1db, #8d99a8);
+}
+.live-board > li:nth-child(3) > .pos {
+  background: linear-gradient(135deg, #e3a76f, #b8743c);
+}
+.live-board > li:nth-child(1) > .name {
+  font-size: 36px;
+}
+/* dal quarto in poi: righe compatte sotto il podio, a tutta larghezza */
+.live-board > li:nth-child(n + 4) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 20px;
+  width: min(960px, 100%);
+  justify-self: center;
+  padding: 8px 28px;
+  border-radius: 16px;
+}
+.live-board > li:nth-child(n + 4) > .pos {
+  width: 44px;
+  height: 44px;
+  background: rgb(17 86 174 / 0.12);
+  font-size: 22px;
+  color: var(--pn-blue);
+}
+.live-board > li:nth-child(n + 4) > .name {
+  flex: 1;
+  text-align: left;
+  font-size: 26px;
+}
+.live-board > li:nth-child(4) {
+  margin-top: 16px;
+}
+.live-board > li:nth-child(n + 8) {
+  display: none;
+}
+.live-board > p.empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  text-align: center;
+  font: 400 30px/1.3 var(--font-body);
+  color: var(--text-3);
+}
+
+/* ================= Prodotti misteriosi: div.teaser ================= */
+/* sagome scure con un punto di domanda e un riflesso che passa (data-shape: hoodie, tshirt, cap, more) */
+.teaser {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--gap-item, 24px);
+  width: 100%;
+}
+.teaser > figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 16px 24px;
+  overflow: hidden;
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--r-rect);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.teaser > figure > svg {
+  width: 180px;
+  height: 180px;
+  overflow: visible;
+}
+.teaser > figure > svg > path {
+  fill: #12305e;
+}
+.teaser > figure > svg > path.detail {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.18);
+  stroke-width: 3;
+}
+.teaser > figure > svg > text {
+  font: 700 72px/1 var(--font-headline);
+  fill: rgb(255 255 255 / 0.9);
+  text-anchor: middle;
+}
+.teaser > figure[data-shape="more"] > svg > text {
+  font-size: 190px;
+  fill: #12305e;
+}
+.teaser > figure > figcaption {
+  font: 500 26px/1.2 var(--font-headline);
+  color: var(--title);
+}
+.teaser > figure::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-100%) skewX(-12deg);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .teaser > figure > svg {
+    animation: cardFloat 4s ease-in-out infinite;
+  }
+  .slide.active .teaser > figure:nth-child(2) > svg { animation-delay: -1.3s; }
+  .slide.active .teaser > figure:nth-child(3) > svg { animation-delay: -2.6s; }
+  .slide.active .teaser > figure::after {
+    animation: teaserShine 5s ease-in-out 1s infinite both;
+  }
+  .slide.active .teaser > figure:nth-child(2)::after { animation-delay: 1.4s; }
+  .slide.active .teaser > figure:nth-child(3)::after { animation-delay: 1.8s; }
+}
+@keyframes teaserShine {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  30%,
+  100% {
+    transform: translateX(420%) skewX(-12deg);
+  }
+}
+
+/* ================= Collegamento: pulsante, stato, finestra ================= */
+.ui .live-connect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 0 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-btn);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  font: 500 14px/1 var(--font-body);
+  white-space: nowrap;
+}
+.ui .live-connect::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.ui .live-connect.on::before {
+  background: var(--green-ink);
+  box-shadow: 0 0 0 4px rgb(16 185 129 / 0.2);
+}
+.ui:has(.live-connect):focus-within {
+  opacity: 1;
+}
+.live-status {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  max-width: min(460px, 85vw);
+  padding: 10px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font: 500 14px/1.4 var(--font-body);
+  color: var(--pn-blue);
+}
+.live-status.error {
+  color: var(--red);
+}
+.live-status:empty {
+  display: none;
+}
+.live-dialog {
+  width: min(500px, 85vw);
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-rect);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.82));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font: 400 16px/1.5 var(--font-body);
+  color: var(--title);
+}
+.live-dialog::backdrop {
+  background: rgb(17 56 120 / 0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.live-dialog h2 {
+  margin: 0 0 12px;
+  font: 600 26px/1.2 var(--font-headline);
+  color: var(--pn-blue);
+}
+.live-dialog p {
+  color: var(--text-2);
+}
+.live-dialog label {
+  display: block;
+  margin: 16px 0;
+}
+.live-dialog input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid rgb(17 86 174 / 0.25);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.8);
+  font: inherit;
+  color: var(--title);
+}
+.live-dialog input:focus-visible {
+  outline: 2px solid var(--pn-blue);
+  outline-offset: 2px;
+}
+.live-dialog .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.live-dialog button {
+  padding: 12px 20px;
+  border: 1px solid rgb(17 86 174 / 0.25);
+  border-radius: var(--r-btn);
+  background: #fff;
+  font: 500 16px/1 var(--font-body);
+  color: var(--pn-blue);
+  cursor: pointer;
+}
+.live-dialog button[type="submit"] {
+  border-color: var(--pn-blue);
+  background: var(--pn-blue);
+  color: #fff;
+}
+.live-dialog button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.live-dialog [data-off][hidden] {
+  display: none;
+}
+html:is(.static, .overview, .embed) :is(.live-connect, .live-status) {
+  display: none;
+}
+
+/* ================= Lettura, panoramica, stampa ================= */
+html.read .live-join > h2,
+html.read .live-ask > h2 {
+  font-size: 30px;
+}
+html.overview .slide :is(.choices > li, .order > li, .live-mystery, .live-photo > .q, .live-board > li, .teaser > figure) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media print {
+  .live-connect,
+  .live-status,
+  .live-dialog,
+  .live-ambience {
+    display: none !important;
+  }
+  .choices > li,
+  .order > li,
+  .live-mystery,
+  .live-photo > .q,
+  .live-board > li,
+  .teaser > figure {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--glass-bg), var(--bg-frost);
+  }
+  .choices > li.right,
+  .live-solved .order > li {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(184 224 255 / 0.7)), var(--bg-frost);
+  }
+  .live-photo > .hide {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgb(203 213 225 / 0.96);
+  }
+  .live-outcome > strong {
+    background: none;
+    color: var(--pn-blue);
+    filter: none;
+  }
+}

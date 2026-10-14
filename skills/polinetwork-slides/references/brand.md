@@ -35,6 +35,9 @@
 | Codice fiscale (5x1000) | **97927490157** |
 | Sito | polinetwork.org |
 | Recruiting | polinet.cc/recruiting |
+| PoliNetwork Live, link per il pubblico (QR) | polinet.cc/live (porta a live.polinetwork.org; QR pronto: `templates/img/qr-live.png`) |
+| PoliNetwork Live, server per collegare la presentazione | https://live.polinetwork.org (admin: /admin, chiave API: Admin → API) |
+| Account PoliNetwork (accesso, passkey) | auth.polinetwork.org |
 
 Tutto il resto (numeri, team e compiti, persone, quote, account social, eventi) è contenuto:
 lo fornisce l'utente ogni volta, perché cambia. Non riprenderlo da presentazioni vecchie.
@@ -80,6 +83,19 @@ lo fornisce l'utente ogni volta, perché cambia. Non riprenderlo da presentazion
 | Domande? · Domande e risposte | Questions? · Q&A |
 | Grazie dell'attenzione | Thank you |
 | In sviluppo · Live · Pubblicata · Da iniziare | In progress · Live · Published · Not started |
+
+### Giochi Live (le scrive il motore)
+
+| IT | EN |
+|---|---|
+| Vince | Winner |
+| Nessun vincitore · Nessuno ha indovinato | No winner · Nobody got it right |
+| La risposta: · Il numero giusto: · Numero estratto: | The answer: · The real number: · Number drawn: |
+| Gira · Estrai il numero · Rivela la risposta · Svela il numero | Spin · Draw the number · Reveal the answer · Reveal the number |
+| 12 partecipanti · 12 risposte · 12 persone hanno votato | 12 participants · 12 answers · 12 people have voted |
+
+Nei testi delle slide: «Entra in PoliNetwork Live» / «Join PoliNetwork Live», «Inquadra il QR» /
+«Scan the QR code», «Entra con il tuo account PoliNetwork» / «Sign in with your PoliNetwork account».
 
 ### Etichette della versione autoesplicativa
 

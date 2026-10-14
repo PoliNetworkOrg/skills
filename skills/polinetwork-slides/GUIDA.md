@@ -172,7 +172,11 @@ Con Git: `cd ~/polinetwork-skills && git pull`. Con `npx skills`: `npx skills up
    fuochi d'artificio, coriandoli, cuori che escono dal telefono, numeri che contano, una luce che
    corre sui bordi delle card, persone che girano in cerchio… L'assistente propone quale effetto su
    quale slide. Nel PDF e nella finestra del presentatore restano ferme.
-9. **Struttura:** se vuoi l'indice, i divisori di sezione (con il numero della parte, 01, 02…) e il nome della sezione in
+9. **Giochi dal vivo?** Con PoliNetwork Live il pubblico risponde dal telefono: domande con la
+   nuvola di parole, sondaggi, «lo compreresti?», ruota della fortuna, lotteria, quiz (anche su una
+   foto sfocata o coperta), stima di un numero e classifica a punti. Dici quali giochi, dove, le
+   domande e le risposte giuste; l'assistente ti dà l'elenco delle attività da creare nell'admin.
+10. **Struttura:** se vuoi l'indice, i divisori di sezione (con il numero della parte, 01, 02…) e il nome della sezione in
    alto a destra. Di default tutti e tre nella parlata, solo il nome della sezione
    nell'autoesplicativa.
 
@@ -225,6 +229,24 @@ Apri `nome.html` con **Google Chrome** (Edge e Brave vanno bene uguale).
 
 Nelle slide di **votazione**, clic su Favorevoli, Contrari o Astenuti per aggiungere un voto;
 **Maiusc + clic** per toglierlo.
+
+### Giochi dal vivo (PoliNetwork Live)
+
+Se la presentazione ha dei giochi:
+1. **Prima dell'assemblea**, in [live.polinetwork.org/admin](https://live.polinetwork.org/admin)
+   crea le attività dell'elenco che ti ha dato l'assistente (Activities: slug e tipo identici, la
+   domanda, le scelte scritte come nelle slide, le risposte giuste, il numero vero delle stime).
+   Se c'è la classifica, mettile tutte nella stessa presentazione (Presentations).
+2. **In sala**, apri la presentazione e premi **Live** nella barra in basso a destra: server
+   `https://live.polinetwork.org` e la chiave che trovi in Admin → API. Il pallino diventa verde.
+   La chiave non viene salvata: se ricarichi la pagina, va inserita di nuovo.
+3. Da lì basta cambiare slide: i giochi si aprono sui telefoni da soli e le slide dei risultati si
+   aggiornano mentre arrivano le risposte. Sulle slide dei giochi ci sono i pulsanti **Gira**,
+   **Estrai il numero**, **Rivela la risposta**, **Svela il numero**; chi vince compare in grande con
+   i coriandoli. Il pubblico entra da **polinet.cc/live** (il QR sulle slide) con l'account PoliNetwork.
+4. Per rifare un gioco: **Reset answers** sull'attività nell'admin.
+
+Provalo prima con due telefoni. Nel PDF i giochi restano fermi con la domanda e il QR.
 
 ### Esportare in PDF
 

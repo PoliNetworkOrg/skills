@@ -4,7 +4,7 @@ Skill per agenti AI (Claude Code e Codex) che crea le presentazioni delle assemb
 PoliNetwork: un unico file HTML animato, con il tema del sito, che funziona offline e si
 esporta in PDF.
 
-I contenuti li decide sempre chi usa la skill: i template sono cataloghi di 55 layout con lorem ipsum e
+I contenuti li decide sempre chi usa la skill: i template sono cataloghi di 89 layout con lorem ipsum e
 l'agente non aggiunge fatti, numeri o nomi che l'utente non ha dato.
 
 All'avvio l'agente chiede:
@@ -13,6 +13,9 @@ All'avvio l'agente chiede:
   servono lo decidono i contenuti, non c'è una versione breve e una lunga;
 - **quanto densa:** essenziale (parole chiave, una cosa per slide) o dettagliata (più contesto);
 - **con o senza sticker meme**, in tutte e due le versioni;
+- **con o senza giochi dal vivo** con [PoliNetwork Live](https://live.polinetwork.org): il pubblico
+  risponde dal telefono (sondaggi, nuvola di parole, quiz, ruota, lotteria, classifica) e la slide
+  mostra le risposte e chi vince;
 - **la lingua:** italiano o inglese;
 - **i contenuti:** argomenti, numeri, persone, date.
 
@@ -53,13 +56,15 @@ L'elenco numerato dei due template, con densità e proporzioni, è in
 
 ```
 SKILL.md                  istruzioni per l'agente (procedura, regole)
-templates/                parlata, autoesplicativa (.slides.html, 55 layout ciascuna), img/ neutre
+templates/                parlata, autoesplicativa (.slides.html, 89 layout ciascuna), img/ neutre e qr-live.png
 assets/memes/             sticker meme pronti (gatti scontornati)
 references/memes.md       catalogo dei meme: espressione e lati tagliati di ognuno
 references/components.md  catalogo dei layout con markup e limiti
 references/brand.md       tono, dati fissi, testi standard IT/EN
 assets/theme.css          tema: token del sito, glass, layout, animazioni, stampa
 assets/deck.js            motore: navigazione, animazioni, panoramica, presentatore, ?check
+assets/live.css, live.js  giochi e domande dal vivo con PoliNetwork Live (componenti live-*, pulsante Live)
+assets/live-audience.js   client ufficiale LiveAudience, copia di live-audience/public/live-audience.js
 assets/fonts/             DM Sans, Poppins, Red Hat Text (woff2, latin + latin-ext)
 assets/icons/             icone Lucide (+ alcune Simple Icons) incluse nel file finale
 assets/shapes/, logo.*    forme di sfondo e logo, presi dai repo web e polinet.cc;
@@ -109,6 +114,15 @@ GUIDA.md                  guida all'installazione e all'uso per i membri
   `python3 scripts/render_print_bg.py` (serve Chrome). Sono raster apposta: Chrome rasterizza
   gli SVG con i filtri a ogni pagina, e il PDF arrivava a 1 MB a slide.
 - **Dati fissi** (codice fiscale, link): tienili aggiornati in `references/brand.md`.
+- **PoliNetwork Live:** `assets/live-audience.js` è il client del progetto `live-audience`
+  (`public/live-audience.js`), copiato così com'è: `build.py` toglie solo `export` e lo include
+  prima di `live.js`. Quando l'API cambia, ricopialo
+  (`cp ../live-audience/public/live-audience.js assets/`) e prova i giochi con un server locale:
+  `PORT=8799 DATABASE_PATH=/tmp/prova/live.db PUBLIC_URL=http://localhost:8799 DEV_LOGIN=1 node src/server/index.ts`
+  nella repo di live-audience, poi le attività di `build.py` del template parlato, la chiave da
+  Admin → API e i telefoni finti con `/auth/dev-login?as=socio&n=2`. Un nuovo tipo di attività va
+  aggiunto in `live.js` (`BUILD`, `LABEL`), in `LIVE_TYPES`/`LIVE_LABELS` di `build.py`, in `live.css`,
+  in `components.md` e nei due template.
 - **Nuovo meme:** PNG scontornato in `assets/memes/`, nome in PascalCase che dice l'espressione
   e finisce in `Cat` (`SadThumbsUpCat.png`). Controlla che non ci sia già, anche ruotato o
   specchiato: se c'è, tieni il più recente col vecchio nome, così i deck che lo usano non si

@@ -17,8 +17,8 @@
 
   const LANG = (root.lang || "it").slice(0, 2);
   const T = {
-    it: { image: "Immagine", prev: "Indietro", next: "Avanti", full: "Schermo intero", grid: "Panoramica", print: "Stampa / PDF", now: "Ora", next2: "Dopo", notes: "Note", end: "Fine", nonotes: "Nessuna nota." },
-    en: { image: "Image", prev: "Previous", next: "Next", full: "Full screen", grid: "Overview", print: "Print / PDF", now: "Now", next2: "Next", notes: "Notes", end: "End", nonotes: "No notes." },
+    it: { image: "Immagine", prev: "Indietro", next: "Avanti", full: "Schermo intero", grid: "Panoramica", print: "Stampa / PDF", now: "Ora", next2: "Dopo", notes: "Note", end: "Fine", nonotes: "Nessuna nota.", talk: "Sta parlando", close: "Chiudi" },
+    en: { image: "Image", prev: "Previous", next: "Next", full: "Full screen", grid: "Overview", print: "Print / PDF", now: "Now", next2: "Next", notes: "Notes", end: "End", nonotes: "No notes.", talk: "Speaking", close: "Close" },
   }[LANG] || {};
 
   const stage = document.getElementById("stage");
@@ -46,6 +46,9 @@
   }
   const slides = [...stage.querySelectorAll(":scope > .slide")];
   const total = slides.length;
+  // con una slide d'attesa (.wait) in testa la numerazione parte da 00: la copertina resta la 01
+  const BASE = slides[0]?.classList.contains("wait") ? 0 : 1;
+  const LAST = total - 1 + BASE;
   const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
   /* ---------- Presentatore: finestra separata ---------- */
@@ -64,6 +67,9 @@
     ".bars > .bar", ".body > .columns", ".cloud > span", ".thanks .qr", ".body > .summary", ".body > .next", ".body > dl", ".cols > *",
     "ol.points > li", "dl.terms > div", ".cover .intro", ".cover > .small", ".body > .quote", ".split > * > .quote", ".profile > *",
     ".panel > li", ".recap > ol > li", ".body > .device-stage", ".image-caption", ".metric > *",
+    ".body > .terminal", ".wait-brand > *", ".wait-how", ".body > .chips > *",
+    ":is(.live-quiz, .live-estimate, .live-lotto, .live-wheel) > *", ".body > .live-ask", ".body > :is(.live-cloud, .live-poll, .live-price, .live-board)",
+    ".teaser > figure", ".choices > li", ".order > li",
   ].join(",");
 
   let sectionTitle = "";
@@ -129,7 +135,7 @@
     // footer e numero
     if (s.dataset.footer !== "off" && !s.classList.contains("cover")) {
       s.insertAdjacentHTML("beforeend", '<div class="slide-foot"><span class="logo"></span>PoliNetwork</div>');
-      const num = String(idx + 1).padStart(2, "0") + (READ ? ` / ${String(total).padStart(2, "0")}` : "");
+      const num = String(idx + BASE).padStart(2, "0") + (READ ? ` / ${String(LAST).padStart(2, "0")}` : "");
       if (!centered) s.insertAdjacentHTML("beforeend", `<div class="slide-num">${num}</div>`);
     }
     // animazioni d'ingresso a cascata; nelle righe con icona tessera e testo entrano insieme
@@ -435,7 +441,7 @@
     const target = document.getElementById(el.dataset.ref);
     const i = slides.indexOf(target?.closest(".slide"));
     if (i < 0) return el.classList.add("ref-missing");
-    if (!el.textContent.trim()) el.textContent = String(i + 1);
+    if (!el.textContent.trim()) el.textContent = String(i + BASE);
     el.dataset.goto = i;
     if (el.tagName === "A") el.setAttribute("href", `#${el.dataset.ref}`);
   });
@@ -466,6 +472,135 @@
       const v = Math.max(0, (parseInt(out.textContent, 10) || 0) + (e.shiftKey ? -1 : 1));
       out.textContent = v;
     });
+  });
+  // terminale: pallini e titolo nella barra, prompt dei comandi, cursore in fondo, colonne delle righe
+  // allineate (larghe quanto la voce più lunga) e tempi: i comandi si scrivono, le righe compaiono
+  document.querySelectorAll(".terminal").forEach((term) => {
+    if (term.querySelector(":scope > .lines")) return;
+    const bar = term.querySelector(":scope > .bar");
+    if (bar) bar.innerHTML = `<i></i><i></i><i></i><span>${bar.innerHTML}</span>`;
+    const lines = document.createElement("div");
+    lines.className = "lines";
+    lines.append(...[...term.children].filter((el) => el !== bar));
+    term.append(lines);
+    lines.querySelectorAll(":scope > p.cmd").forEach((p) => (p.innerHTML = `<b>$</b> <span>${p.innerHTML}</span>`));
+    lines.lastElementChild?.insertAdjacentHTML("beforeend", '<i class="cursor"></i>');
+    const rows = [...lines.querySelectorAll(":scope > p.row")];
+    for (let k = 1; k <= 2; k++) {
+      const cells = rows.map((r) => r.querySelectorAll(":scope > span")[k - 1]).filter(Boolean);
+      const w = Math.max(0, ...cells.map((c) => c.textContent.trim().length));
+      cells.forEach((c) => c.style.setProperty("--c", `${w + 2}ch`));
+    }
+    let at = 0.8;
+    [...lines.children].forEach((line) => {
+      line.style.setProperty("--at", `${at.toFixed(2)}s`);
+      if (!line.classList.contains("cmd")) return void (at += 0.3);
+      const chars = line.querySelector(":scope > span")?.textContent.length || 1;
+      const type = chars * 0.035;
+      line.style.setProperty("--chars", chars);
+      line.style.setProperty("--type", `${type.toFixed(2)}s`);
+      at += 0.12 + type + 0.35;
+    });
+  });
+  // galleria con didascalie sotto: ogni foto in una cornice che ritaglia lo zoom lento
+  document.querySelectorAll(".gallery.captions > figure > img").forEach((img) => {
+    const frame = document.createElement("span");
+    frame.className = "frame";
+    img.replaceWith(frame);
+    frame.append(img);
+  });
+  // etichette sulle foto: compaiono una dopo l'altra, nell'ordine in cui sono scritte nella slide
+  slides.forEach((s) => s.querySelectorAll(".tag").forEach((t, k) => t.style.setProperty("--t", k)));
+  // persone in primo piano: clic su una persona per vederla in grande, con chi sta parlando
+  document.querySelectorAll(".people.spotlight").forEach((group) => {
+    const slide = group.closest(".slide");
+    const people = [...slide.querySelectorAll(".people.spotlight > .person")];
+    if (slide.querySelector(":scope > .spot") || !people.length) return;
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const data = people.map((person) => {
+      const cap = person.querySelector("figcaption");
+      const name = [...(cap?.childNodes || [])].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+      return { name, role: cap?.querySelector("small")?.textContent.trim() || "", about: person.dataset.about || "", away: person.hasAttribute("data-away"), src: person.querySelector("img")?.getAttribute("src") || "" };
+    });
+    const spot = document.createElement("div");
+    spot.className = "spot";
+    spot.innerHTML = `<div class="card" role="dialog" aria-modal="true">
+        <button class="close" type="button" aria-label="${T.close}">×</button>
+        <div class="photo"><img src="${esc(data[0].src)}" alt=""></div>
+        <div><p class="name"></p><span class="role"></span><p class="about"></p>
+          <div class="talk"><span><i></i><i></i><i></i><i></i><i></i></span>${T.talk}</div></div>
+      </div>
+      <div class="strip">${data.map((d, i) => `<button type="button" data-i="${i}" aria-label="${esc(d.name)}"><img src="${esc(d.src)}" alt=""></button>`).join("")}</div>`;
+    slide.append(spot);
+    const show = (i) => {
+      const d = data[i];
+      spot.querySelector(".photo > img").src = people[i].querySelector("img")?.src || d.src;
+      spot.querySelector(".name").textContent = d.name;
+      spot.querySelector(".role").textContent = d.role;
+      spot.querySelector(".role").hidden = !d.role;
+      spot.querySelector(".about").textContent = d.about;
+      spot.classList.toggle("away", d.away);
+      spot.querySelectorAll(".strip > button").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
+      spot.classList.add("open");
+    };
+    const close = () => spot.classList.remove("open");
+    people.forEach((person, i) => person.addEventListener("click", () => !root.classList.contains("overview") && show(i)));
+    spot.addEventListener("click", (e) => {
+      const pick = e.target.closest(".strip > button");
+      if (pick) return show(+pick.dataset.i);
+      if (e.target.closest(".close") || !e.target.closest(".card")) close();
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && spot.classList.contains("open")) (e.stopImmediatePropagation(), close());
+    }, true);
+    // cambiando slide la scheda si chiude
+    new MutationObserver(() => slide.classList.contains("active") || close()).observe(slide, { attributes: true, attributeFilter: ["class"] });
+  });
+  // animazioni in CSS con un livello decorativo (data-fx): flash, postit, avatars
+  const layer = (cls, html = "") => {
+    const el = document.createElement("div");
+    el.className = `fx-layer ${cls}`;
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = html;
+    return el;
+  };
+  // centro di un elemento in coordinate della slide (1600×900), anche se il palco è scalato
+  const centerIn = (slide, el, out) => {
+    const place = () => {
+      const s = slide.getBoundingClientRect(), r = el.getBoundingClientRect();
+      if (!s.width) return;
+      const k = slide.offsetWidth / s.width;
+      out.style.setProperty("--cx", `${(r.left - s.left + r.width / 2) * k}px`);
+      out.style.setProperty("--cy", `${(r.top - s.top + r.height / 2) * k}px`);
+    };
+    new ResizeObserver(place).observe(el);
+    document.fonts.ready.then(place);
+    place();
+  };
+  slides.forEach((slide) => {
+    const fx = (slide.dataset.fx || "").split(/\s+/);
+    if (fx.includes("flash")) {
+      slide.querySelectorAll(".gallery > figure").forEach((f, k) => f.style.setProperty("--k", k));
+      slide.append(layer("fx-flash"));
+    }
+    const media = slide.querySelector(".media > :is(img, .phone, figure, .ph), .media");
+    if (fx.includes("postit") && media) {
+      const q = '<svg viewBox="0 0 100 100"><path d="M35 36c0-18 32-18 32 0 0 10-17 13-17 25M50 75h.1"/></svg>';
+      const l = '<svg viewBox="0 0 100 100"><path d="M24 36h50M24 50h38M24 64h45"/></svg>';
+      const papers = [[-250, -230, -12, "#fff2b9", q], [-110, -260, 8, "#d1f0fb", l], [160, -220, 12, "#e5ddff", q], [-260, 150, -7, "#ffdfd2", l]];
+      const el = layer("fx-postit", papers.map(([x, y, turn, c, svg], k) => `<i style="--x:${x}px;--y:${y}px;--turn:${turn}deg;--c:${c};--k:${k}">${svg}</i>`).join(""));
+      slide.append(el);
+      centerIn(slide, media, el);
+    }
+    const num = slide.querySelector("b.num, .stats b, .metric .num");
+    if (fx.includes("avatars") && num) {
+      const person = '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0Z"/></svg>';
+      const colors = ["#1d6fe0", "#0e9fb3", "#5b5bd6", "#1156ae", "#38bdf8", "#0369a1", "#7c6cf0", "#0284c7", "#0e9fb3", "#1d6fe0"];
+      const spots = [[-190, -50], [95, -105], [-150, 78], [190, 28], [-60, -112], [165, -62], [-215, 18], [120, 92], [20, -120], [-95, 105]];
+      const el = layer("fx-avatars", spots.map(([x, y], k) => `<i style="--x:${x}px;--y:${y}px;--c:${colors[k]};--k:${k}">${person}</i>`).join(""));
+      slide.append(el);
+      centerIn(slide, num, el);
+    }
   });
   // immagini mancanti → segnaposto con il nome del file
   const placeholder = (el, src, label) => {
@@ -1089,7 +1224,16 @@
     slide._spots = [];
     if (STATIC || REDUCED || !slide.dataset.fx) return;
     if (slide.dataset.fx.split(/\s+/).includes("train")) rotatePeople(slide);
-    slide.dataset.fx.split(/\s+/).filter((n) => FX[n]).forEach((name) => {
+    slide.dataset.fx.split(/\s+/).filter((n) => FX[n]).forEach((name) => playFx(slide, name));
+  }
+  // un effetto su richiesta, sulla slide attiva: <el>.dispatchEvent(new CustomEvent("pn:fx", { bubbles: true, detail: "confetti" }))
+  // (i giochi live lo usano per i coriandoli quando c'è un vincitore)
+  document.addEventListener("pn:fx", (e) => {
+    const slide = e.target.closest?.(".slide");
+    if (slide?.classList.contains("active") && !STATIC && !REDUCED && FX[e.detail]) playFx(slide, e.detail);
+  });
+  function playFx(slide, name) {
+    {
       const cv = document.createElement("canvas");
       cv.className = FX_BACK.includes(name) ? "fx back" : FX_MID.includes(name) ? "fx mid" : "fx";
       cv.width = 1600;
@@ -1108,7 +1252,7 @@
         else cv.remove();
       };
       requestAnimationFrame(frame);
-    });
+    }
   }
 
   function go(i, fromEnd = false) {
@@ -1127,8 +1271,9 @@
       runCounters(slides[i]);
       rollDigits(slides[i]);
       runFx(slides[i]);
+      document.dispatchEvent(new CustomEvent("pn:slide", { detail: { slide: slides[i], index: i } }));
     }
-    document.getElementById("pn-counter").textContent = `${i + 1} / ${total}`;
+    document.getElementById("pn-counter").textContent = `${i + BASE} / ${LAST}`;
     document.getElementById("pn-progress").style.width = `${((i + 1) / total) * 100}%`;
     if (!EMBED) history.replaceState(null, "", `${location.search}#${i + 1}`);
     sync();
@@ -1292,7 +1437,7 @@
       const px = (v) => Math.round(v / scale);
       const foot = s.querySelector(".slide-foot");
       const footTop = foot ? foot.getBoundingClientRect().top : sr.bottom;
-      const els = [...s.querySelectorAll("*")].filter((el) => !el.closest(".notes, .slide-foot, .slide-num, .crumb, .orbit, .bg, svg") && !el.matches(".sticker, .w, br"));
+      const els = [...s.querySelectorAll("*")].filter((el) => !el.closest(".notes, .slide-foot, .slide-num, .crumb, .orbit, .bg, svg, .spot, .fx-layer") && !el.matches(".sticker, .w, br"));
       for (const el of els) {
         const r = el.getBoundingClientRect();
         if (!r.width && !r.height) continue;
@@ -1404,7 +1549,7 @@
     addEventListener("message", (e) => {
       const d = e.data;
       if (!d || d.pn !== "state") return;
-      document.getElementById("pv-count").textContent = `${d.cur + 1} / ${d.total}`;
+      document.getElementById("pv-count").textContent = `${d.cur + BASE} / ${d.total - 1 + BASE}`;
       document.getElementById("pv-notes").innerHTML = d.notes || `<p>${T.nonotes}</p>`;
       document.getElementById("pv-cur").src = `${emb}#${d.cur + 1}`;
       document.getElementById("pv-next").src = d.cur + 1 < d.total ? `${emb}#${d.cur + 2}` : "about:blank";

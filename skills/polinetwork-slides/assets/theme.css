@@ -521,36 +521,56 @@ dl.terms > div,
   min-width: 0;
   flex: none;
 }
+/* cornici Apple: MacBook con notch e base in alluminio, iPad e iPhone con i bordi metallici */
 .laptop {
   position: relative;
   width: 820px;
   flex: none;
-  padding-bottom: 24px;
+  padding-bottom: 14px;
 }
 .laptop > .display {
   position: relative;
-  margin: 0 36px;
-  padding: 18px 12px 12px;
-  border: 2px solid #64748b;
-  border-radius: 20px 20px 8px 8px;
-  background: #111827;
+  margin: 0 30px;
+  padding: 9px 9px 11px;
+  border-radius: 20px 20px 4px 4px;
+  background: #08090b;
+  box-shadow:
+    0 0 0 1.5px #aeb3bb,
+    0 0 0 3px #e6e8ec,
+    0 1px 0 3px #c4c8cf;
 }
 .laptop > .display::before {
   content: "";
   position: absolute;
-  top: 6px;
+  top: 9px;
   left: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #475569;
+  width: 104px;
+  height: 17px;
+  margin-left: -52px;
+  border-radius: 0 0 11px 11px;
+  background: #08090b;
+  z-index: 2;
 }
-.laptop > .display > img {
+.laptop > .display::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  width: 18%;
+  height: 7px;
+  margin-left: -9%;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(#a3a9b2, #d3d6dc);
+  z-index: 2;
+}
+.laptop > .display > img,
+.laptop > .display > .ph {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  border-radius: 4px;
+  border-radius: 11px 11px 2px 2px;
 }
 .laptop::after {
   content: "";
@@ -558,10 +578,16 @@ dl.terms > div,
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 26px;
-  border-radius: 3px 3px 40px 40px;
-  background: linear-gradient(#e2e8f0, #94a3b8);
-  box-shadow: 0 26px 40px -24px rgb(15 23 42 / 0.45);
+  height: 14px;
+  border-radius: 1px 1px 22px 22px / 1px 1px 14px 14px;
+  background: linear-gradient(#eceef1, #c9cdd4 70%, #a9aeb7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 26px 40px -22px rgb(15 23 42 / 0.5);
+}
+/* laptop scroll: la pagina (uno screenshot alto, intero) scorre piano nello schermo e torna su */
+.laptop.scroll > .display > img {
+  object-position: 50% 0%;
 }
 .device-stage > .phone { width: 226px; }
 .device-stage.duo > .phone:first-child { rotate: -5deg; }
@@ -582,28 +608,22 @@ dl.terms > div,
   width: 650px;
   flex: none;
   position: relative;
-  padding: 16px 22px;
-  border: 2px solid #64748b;
-  border-radius: 30px;
-  background: #111827;
-  box-shadow: 0 34px 50px -32px rgb(15 23 42 / 0.5);
+  padding: 11px;
+  border-radius: 34px;
+  background: #08090b;
+  box-shadow:
+    0 0 0 1.5px #aeb3bb,
+    0 0 0 3.5px #e6e8ec,
+    0 34px 50px -30px rgb(15 23 42 / 0.5);
 }
-.tablet > img {
+.tablet > img,
+.tablet > .ph {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: top;
-  border-radius: 14px;
-}
-.tablet::before {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #475569;
+  border-radius: 24px;
 }
 
 /* ================= Pill / tag ================= */
@@ -2064,40 +2084,54 @@ table.status td small {
   box-shadow: 0 0 0 5px rgb(255 255 255 / 0.7);
 }
 
-/* cornice smartphone */
+/* cornice smartphone: iPhone con Dynamic Island, bordo in metallo e tasti laterali */
 .phone {
   position: relative;
   width: 300px;
   aspect-ratio: 9 / 19.2;
-  padding: 12px;
-  border-radius: 46px;
-  background: linear-gradient(145deg, #1e293b, #0f172a);
+  padding: 6px;
+  border-radius: 52px;
+  background: #050507;
   box-shadow:
-    0 40px 80px -36px rgb(15 23 42 / 0.65),
-    inset 0 0 0 2px rgb(255 255 255 / 0.12);
+    0 0 0 1.5px #7f858e,
+    0 0 0 4px #d9dce1,
+    0 0 0 5px #a4a9b1,
+    0 40px 80px -36px rgb(15 23 42 / 0.65);
   flex: none;
 }
 .phone > img,
 .phone > .ph {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
-  border-radius: 35px;
+  border-radius: 46px;
   max-height: none;
   box-shadow: none;
 }
 .phone::before {
   content: "";
   position: absolute;
-  top: 24px;
+  top: 17px;
   left: 50%;
-  width: 84px;
-  height: 22px;
-  margin-left: -42px;
+  width: 29%;
+  height: 25px;
+  margin-left: -14.5%;
   border-radius: 20px;
-  background: #0f172a;
+  background: #050507;
   z-index: 1;
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: 0 -8px;
+  z-index: -1;
+  background:
+    linear-gradient(#a4a9b1, #a4a9b1) left 5px top 16% / 3px 3.2% no-repeat,
+    linear-gradient(#a4a9b1, #a4a9b1) left 5px top 22% / 3px 6.4% no-repeat,
+    linear-gradient(#a4a9b1, #a4a9b1) left 5px top 30% / 3px 6.4% no-repeat,
+    linear-gradient(#a4a9b1, #a4a9b1) right 5px top 26% / 3px 10% no-repeat;
 }
 .qr {
   width: 170px;
@@ -3745,6 +3779,739 @@ html.read .road > li > p {
   opacity: 0;
   transform: translateY(18px);
   filter: blur(6px);
+}
+
+/* ================= Spaziatura: scala di 8 px =================
+   Margini della slide, distanze tra i gruppi e tra i dettagli: 8, 16, 24, 32, 48 px. */
+:root {
+  --gap-detail: 8px;
+  --gap-item: 24px;
+  --gap-column: 48px;
+  --gap-header: 48px;
+}
+.slide:not(.cover, .section, .thanks) {
+  padding-top: 80px;
+  padding-bottom: 96px;
+}
+.slide:not(.cover, .section, .thanks) > .kicker { margin-bottom: 16px; }
+.slide:not(.cover, .section, .thanks) > .sub { margin-top: 16px; }
+.slide > .body {
+  justify-content: safe center;
+  padding-top: var(--gap-header);
+  gap: var(--gap-item);
+}
+.slide:has(.body > .statement) > .body { padding-top: 0; }
+:is(.cards, .stats, .teams, .gallery, .agenda, .irows, ol.points) {
+  gap: var(--gap-item);
+}
+.split,
+.split:has(> .recap),
+.split:has(> .recap:last-child) {
+  gap: var(--gap-column);
+}
+.media { gap: var(--gap-item); }
+.cards > * { padding: 32px; gap: var(--gap-detail); }
+.cards > :has(> svg.ico) { column-gap: 16px; row-gap: var(--gap-detail); }
+.cards > * > h3 { margin-bottom: 0; }
+.stats > * { padding: 32px; }
+.teams > * { padding: 32px; }
+.teams > * > .n { margin-bottom: 16px; }
+.teams > * > .lead { margin-bottom: 24px; padding-bottom: 16px; }
+.panel { padding: 8px 32px; }
+.panel > li { padding-block: 16px; column-gap: 16px; }
+.panel > li > p { margin-top: var(--gap-detail); }
+.timeline { --tl-gap: var(--gap-item); }
+.timeline > li { padding: 24px 32px; }
+.people { gap: 32px var(--gap-column); }
+.person { gap: 16px; }
+.slide-foot,
+.slide-num { bottom: 32px; }
+/* le frecce della mappa (svg.links) non prendono il margine dei link della chiusura (.links) */
+.map > svg.links { margin: 0; }
+
+/* ================= Slide d'attesa: .slide.wait =================
+   Prima della copertina, mentre la sala si riempie: il logo grande e come entrare (QR e passi).
+   Se è la prima slide la numerazione parte da 00, così la copertina resta la 01. */
+.slide.wait > .body {
+  padding-top: 0;
+}
+.wait > .body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  align-items: center;
+  gap: 80px;
+}
+.wait .wait-brand > .logo {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 32px;
+}
+.wait .wait-brand > .kicker {
+  margin-bottom: 8px;
+}
+.wait .wait-brand > h1 {
+  margin: 0 0 24px;
+  font: 500 88px/1.02 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--title);
+}
+.wait .wait-brand > p:not(.kicker) {
+  max-width: 30ch;
+  font: 400 30px/1.4 var(--font-body);
+  color: var(--text-2);
+}
+.wait .wait-how {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  text-align: center;
+}
+.wait .wait-how > .qr {
+  width: 260px;
+}
+.wait .wait-how > ol {
+  margin: 8px 0 0;
+  padding-left: 1.3em;
+  text-align: left;
+  font: 400 23px/1.45 var(--font-body);
+  color: var(--text-2);
+}
+.wait .wait-how > ol b {
+  color: var(--title);
+  font-weight: 600;
+}
+/* link corto scritto sotto un QR (polinet.cc/live, auth.polinetwork.org) */
+.live-link {
+  font: 700 30px/1.2 var(--font-headline);
+  color: var(--pn-blue);
+}
+
+/* ================= Terminale: div.terminal =================
+   Righe di un terminale: i comandi (p.cmd) si scrivono da soli, le righe (p.row) compaiono una alla
+   volta. deck.js aggiunge i tre pallini, il prompt e il cursore e allinea le colonne delle righe. */
+.terminal {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgb(13 34 66 / 0.95);
+  box-shadow:
+    0 32px 64px -32px rgb(17 56 120 / 0.6),
+    0 0 0 1px rgb(255 255 255 / 0.12) inset;
+  font: 500 24px/40px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: #e6f0ff;
+}
+.terminal > .bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  background: rgb(255 255 255 / 0.07);
+  font: 500 17px/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: rgb(230 240 255 / 0.6);
+}
+.terminal > .bar > i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+.terminal > .bar > i:nth-child(2) { background: #ffc94d; }
+.terminal > .bar > i:nth-child(3) { background: #3ed39a; }
+.terminal > .bar > span {
+  margin-inline: auto;
+  padding-right: 59px;
+}
+.terminal > .lines {
+  padding: 28px 48px 34px;
+}
+.terminal > .lines > p {
+  display: block;
+  white-space: nowrap;
+  font: inherit;
+  color: inherit;
+}
+.terminal > .lines > p.cmd {
+  color: #fff;
+}
+.terminal > .lines > p.cmd:not(:first-child) {
+  margin-top: 16px;
+}
+.terminal p.cmd > b {
+  color: #6cc9ff;
+  font-weight: 600;
+}
+.terminal p.cmd > span {
+  display: inline-block;
+  vertical-align: top;
+}
+.terminal p.row > b {
+  display: inline-block;
+  width: 2ch;
+  color: #3ed39a;
+}
+.terminal p.row.wip > b {
+  color: #ffc94d;
+}
+.terminal p.row > span {
+  display: inline-block;
+  min-width: var(--c, auto);
+}
+.terminal p.row > span:nth-of-type(1) { color: rgb(230 240 255 / 0.6); }
+.terminal p.row > span:nth-of-type(2) { color: #fff; font-weight: 700; }
+.terminal p.row > span:nth-of-type(3) { color: #6cc9ff; }
+.terminal p.sub {
+  padding-left: 2ch;
+  color: rgb(230 240 255 / 0.72);
+}
+.terminal p.goal {
+  color: #3ed39a;
+}
+.terminal .cursor {
+  display: inline-block;
+  vertical-align: -5px;
+  width: 13px;
+  height: 28px;
+  margin-left: 8px;
+  background: #6cc9ff;
+}
+.slide.active .terminal {
+  animation: termIn 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) 0.3s both;
+}
+.slide.active .terminal p {
+  animation: fade 0.01s linear var(--at, 0s) both;
+}
+.slide.active .terminal p.cmd > span {
+  animation: type var(--type, 0.5s) steps(var(--chars, 10), end) calc(var(--at, 0s) + 0.12s) both;
+}
+.slide.active .terminal .cursor {
+  animation: blink 1s steps(1, end) calc(var(--at, 0s) + 0.3s) infinite both;
+}
+@keyframes termIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ================= Pagina che scorre nel portatile: .laptop.scroll ================= */
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .laptop.scroll > .display > img {
+    animation: pageScroll 14s ease-in-out 1.2s infinite both;
+  }
+}
+@keyframes pageScroll {
+  0%,
+  12% {
+    object-position: 50% 0%;
+  }
+  50%,
+  62% {
+    object-position: 50% 100%;
+  }
+  100% {
+    object-position: 50% 0%;
+  }
+}
+
+/* ================= Galleria con didascalie sotto: .gallery.captions =================
+   Foto dritte e uguali, la didascalia fuori dalla foto, sotto, in grande. deck.js mette ogni foto
+   in una cornice (.frame) che ritaglia lo zoom lento. */
+.gallery.captions {
+  height: 400px;
+}
+.gallery.captions > figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 16px;
+  overflow: visible;
+  rotate: none;
+  translate: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.gallery.captions > figure > .frame {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 18px 36px -28px rgb(17 86 174 / 0.5);
+}
+.gallery.captions > figure > .frame > :is(img, .ph) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery.captions > figure > figcaption {
+  position: static;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font: 500 26px/1.25 var(--font-headline);
+  color: var(--title);
+}
+.gallery.captions figcaption > b {
+  color: var(--pn-blue);
+}
+.slide.active .gallery > figure > .frame > img {
+  animation: kenburns 16s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * var(--anim-step) + var(--anim-base));
+}
+.gallery > figure:nth-child(odd) > .frame > img { transform-origin: 30% 40%; }
+.gallery > figure:nth-child(even) > .frame > img { transform-origin: 70% 60%; }
+/* altri elementi in fila sotto un componente (i materiali sotto la galleria): pillole */
+.body > .chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.body > .chips > * {
+  padding: 14px 22px;
+  border-radius: 14px;
+  border: 1.5px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  font: 400 23px/1.2 var(--font-headline);
+  color: var(--title);
+}
+
+/* ================= Etichette sulle foto: span.tag =================
+   Un post-it giallo, un po' storto, appoggiato su una foto o uno screenshot. Posizione e
+   inclinazione nello style (--x, --y, --turn): sono le uniche variabili ammesse in linea. */
+:has(> .tag) {
+  position: relative;
+}
+.tag {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  z-index: 3;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #ffe066;
+  box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.45);
+  rotate: var(--turn, -3deg);
+  font: 600 22px/1.2 var(--font-headline);
+  color: #1d1f26;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide.active .tag {
+    animation: tagPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-delay: calc(1s + var(--t, 0) * 0.5s);
+  }
+}
+@keyframes tagPop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* ================= Tabella ricca: table.data-table.rich =================
+   Righe da leggere da sinistra a destra (il lavoro → la comunicazione → il risultato; i passi di un
+   processo per tipo): in ogni cella un titolo in grassetto e una riga sotto, intestazioni in
+   maiuscoletto. La prima cella della riga può avere un'icona e un'etichetta. */
+.data-table.rich {
+  padding: 8px 0;
+  table-layout: fixed;
+  border-radius: 24px;
+}
+.data-table.rich :is(th, td) {
+  padding: 24px 32px;
+  text-align: left;
+  vertical-align: middle;
+}
+.data-table.rich thead th {
+  font: 500 19px/1.3 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.data-table.rich tbody b {
+  display: block;
+  font: 500 27px/1.3 var(--font-headline);
+  color: var(--title);
+}
+.data-table.rich p {
+  margin: 8px 0 0;
+  font: 400 22px/1.45 var(--font-body);
+  color: var(--text-2);
+}
+.data-table.rich .label {
+  display: block;
+  margin: 0 0 8px;
+  font: 500 19px/1.3 var(--font-body);
+  color: var(--blue-2);
+}
+.data-table.rich tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.data-table.rich tbody th > div:has(> svg.ico) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 20px;
+}
+.data-table.rich tbody th > div > p {
+  margin: 0;
+}
+.data-table.rich tbody th > div > svg.ico {
+  width: 38px;
+  height: 38px;
+  color: var(--blue-2);
+}
+/* la colonna del risultato in evidenza */
+.data-table.rich.outcome tbody td:last-child {
+  background: rgb(17 86 174 / 0.065);
+}
+.data-table.rich.outcome tbody td:last-child b {
+  color: var(--blue-2);
+  font-weight: 600;
+}
+
+/* ================= Persone in primo piano: .people.spotlight =================
+   Clic su una persona: la sua foto in grande, nome, ruolo, una frase (data-about) e "Sta parlando".
+   data-away sulla persona: chi non c'è non parla, la frase in corsivo. Esc o clic fuori chiude. */
+.people.spotlight > .person {
+  cursor: pointer;
+  transition: scale 0.2s ease;
+}
+.people.spotlight > .person:hover {
+  scale: 1.06;
+}
+.spot {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgb(240 246 255 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.spot.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.spot > .card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  width: 1080px;
+  padding: 56px 64px;
+  border-radius: 36px;
+  border: 1.5px solid var(--glass-border);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.72));
+  box-shadow: 0 40px 80px -40px rgb(17 56 120 / 0.55);
+  scale: 0.92;
+  transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+.spot.open > .card {
+  scale: 1;
+}
+.spot .photo {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+.spot .photo > img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.spot .photo::before,
+.spot .photo::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid var(--pn-blue);
+  opacity: 0;
+}
+.spot.open:not(.away) .photo::before {
+  animation: talkRing 1.8s ease-out infinite;
+}
+.spot.open:not(.away) .photo::after {
+  animation: talkRing 1.8s ease-out 0.9s infinite;
+}
+.spot .name {
+  margin: 0 0 12px;
+  font: 600 52px/1.1 var(--font-headline);
+  color: var(--title);
+}
+.spot .role {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--pn-blue);
+  font: 600 22px/1.2 var(--font-body);
+  color: #fff;
+}
+.spot .about {
+  margin: 22px 0 0;
+  font: 400 26px/1.45 var(--font-body);
+  color: var(--text-2);
+}
+.spot .about:empty {
+  display: none;
+}
+.spot.away .about {
+  font-size: 30px;
+  font-style: italic;
+  color: var(--title);
+}
+.spot .talk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  font: 600 22px/1 var(--font-body);
+  color: var(--pn-blue);
+}
+.spot.away .talk {
+  display: none;
+}
+.spot .talk > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+}
+.spot .talk > span > i {
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--pn-blue);
+}
+.spot.open .talk > span > i {
+  animation: talkBar 0.9s ease-in-out infinite;
+}
+.spot .talk > span > i:nth-child(2) { animation-delay: -0.3s; }
+.spot .talk > span > i:nth-child(3) { animation-delay: -0.6s; }
+.spot .talk > span > i:nth-child(4) { animation-delay: -0.15s; }
+.spot .talk > span > i:nth-child(5) { animation-delay: -0.45s; }
+.spot .close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(17 86 174 / 0.1);
+  font: 500 30px/52px var(--font-body);
+  color: var(--pn-blue);
+  cursor: pointer;
+}
+.spot > .strip {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  translate: -50% 0;
+  display: flex;
+  gap: 14px;
+}
+.spot > .strip > button {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 8px 16px -8px rgb(17 56 120 / 0.5);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s, scale 0.2s;
+}
+.spot > .strip > button:is(:hover, .on) {
+  opacity: 1;
+  scale: 1.12;
+}
+.spot > .strip > button.on {
+  border-color: var(--pn-blue);
+}
+.spot > .strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes talkRing {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes talkBar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@media print {
+  .spot {
+    display: none;
+  }
+}
+
+/* ================= Animazioni sulla slide in CSS: flash, postit, avatars =================
+   Livelli decorativi aggiunti da deck.js: si vedono solo sulla slide attiva, mai in ?static, nella
+   panoramica, nel presentatore, nel PDF e con "riduci movimento". Lo stato di base è quello finale. */
+.fx-layer {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.static, .overview, .embed, .presenter) .slide.active .fx-layer {
+    display: block;
+  }
+  /* flash: un flash di macchina fotografica, poi le foto della galleria arrivano una alla volta */
+  html:not(.static, .overview, .embed, .presenter) .slide.active .fx-flash {
+    animation: cameraFlash 0.22s linear 0.72s both;
+  }
+  html:not(.static, .overview, .embed, .presenter) .slide.active[data-fx~="flash"] .gallery > figure {
+    animation: photoArrive 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: calc(0.9s + var(--k, 0) * 0.2s);
+  }
+  /* postit: foglietti colorati che volano attorno all'immagine e ci restano attaccati */
+  html:not(.static, .overview, .embed, .presenter) .slide.active .fx-postit > i {
+    animation: paperFlight 1.15s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: calc(1s + var(--k, 0) * 0.16s);
+  }
+  /* avatars: piccole persone che spuntano attorno al numero grande mentre conta, e restano */
+  html:not(.static, .overview, .embed, .presenter) .slide.active .fx-avatars > i {
+    animation: avatarPop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+    animation-delay: calc(1s + var(--k, 0) * 0.16s);
+  }
+}
+.fx-flash {
+  inset: 0;
+  z-index: 7;
+  background: #fff;
+  opacity: 0;
+}
+.fx-postit,
+.fx-avatars {
+  inset: 0;
+  z-index: 4;
+}
+.fx-postit > i {
+  position: absolute;
+  left: calc(var(--cx) + var(--x));
+  top: calc(var(--cy) + var(--y));
+  width: 80px;
+  height: 84px;
+  padding: 12px;
+  border-radius: 2px 2px 8px 2px;
+  background: var(--c);
+  color: rgb(17 86 174 / 0.6);
+  box-shadow: 0 12px 20px -10px rgb(32 71 143 / 0.4);
+  rotate: var(--turn);
+}
+.fx-postit > i > svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fx-avatars > i {
+  position: absolute;
+  left: calc(var(--cx) + var(--x));
+  top: calc(var(--cy) + var(--y));
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 8px 16px -8px rgb(17 56 120 / 0.55);
+}
+.fx-avatars > i > svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+@keyframes cameraFlash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.2;
+  }
+}
+@keyframes photoArrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+@keyframes paperFlight {
+  0% {
+    opacity: 0;
+    transform: translate(-40px, -20px) scale(0.3);
+  }
+  14% {
+    opacity: 1;
+  }
+  72% {
+    transform: translate(0, -12px) rotate(5deg) scale(1.04);
+  }
+}
+@keyframes avatarPop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
 }
 
 /* ================= Versione autoesplicativa (mode: lettura) =================
